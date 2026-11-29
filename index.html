@@ -35,7 +35,7 @@
     <!-- Antes aquí había un enlace a un video de YouTube puesto como hoja de estilos:
          por eso las fuentes Orbitron / Share Tech Mono / Exo 2 nunca cargaban. -->
     <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=16">
+    <link rel="stylesheet" href="styles.css?v=17">
 </head>
 <body>
 <a class="skip" href="#en-vivo">Saltar al canal en vivo</a>
@@ -106,12 +106,6 @@
                         <span class="now-title" id="now-title"></span>
                     </span>
                 </div>
-
-                <!-- Cinta de anuncios (publicidad.json) -->
-                <div class="ad-ticker" id="ad-ticker" hidden>
-                    <span class="ad-label">Publicidad</span>
-                    <div class="ad-slot" id="ad-slot" aria-live="off"></div>
-                </div>
             </div>
 
             <aside class="onair" aria-live="polite">
@@ -121,12 +115,18 @@
                 <p class="onair-time" id="guide-now-time"></p>
                 <div class="progress" aria-hidden="true"><div class="progress-fill" id="guide-progress" style="width:0%"></div></div>
 
+                <!-- Publicidad (publicidad.json): al lado del video, nunca encima -->
+                <div class="ad-ticker" id="ad-ticker" hidden>
+                    <span class="ad-label">Publicidad</span>
+                    <div class="ad-slot" id="ad-slot" aria-live="off"></div>
+                </div>
+
+                <a class="onair-sponsor" id="onair-sponsor" hidden target="_blank" rel="noopener noreferrer"></a>
+
                 <div class="onair-next" id="onair-next">
                     <h2>Más tarde</h2>
                     <ol class="guide-list" id="guide-list"></ol>
                 </div>
-
-                <a class="onair-sponsor" id="onair-sponsor" hidden target="_blank" rel="noopener noreferrer"></a>
 
                 <a class="onair-support" href="#apoyar">
                     <strong>Este canal es gratis gracias a tu apoyo.</strong>

@@ -140,9 +140,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .studio-grid {
     display: grid;
     /* El video crece todo lo posible, pero sin pasarse del alto de la pantalla:
-       ancho máx = (alto visible − menú − cinta de anuncios) × 16/9 */
-    grid-template-columns: minmax(0, calc((100vh - 285px) * 16 / 9)) minmax(260px, 340px);
-    grid-template-columns: minmax(0, calc((100svh - 285px) * 16 / 9)) minmax(260px, 340px);
+       ancho máx = (alto visible − menú − rótulo) × 16/9 */
+    grid-template-columns: minmax(0, calc((100vh - 140px) * 16 / 9)) minmax(300px, 360px);
+    grid-template-columns: minmax(0, calc((100svh - 140px) * 16 / 9)) minmax(300px, 360px);
     justify-content: center;
     gap: clamp(1rem, .5rem + 1.2vw, 1.75rem);
     align-items: start;
@@ -578,4 +578,40 @@ button { font: inherit; color: inherit; cursor: pointer; }
     .ad-item .ad-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .9rem; }
     .ad-label { writing-mode: horizontal-tb; transform: none; border-left: 0; border-bottom: 1px solid var(--line); padding: .2rem .8rem; }
     .now-title { max-width: 26ch; }
+}
+
+/* ══════════ PUBLICIDAD EN LA COLUMNA DERECHA (al lado del video) ══════════ */
+.onair .ad-ticker {
+    flex-direction: column; margin-top: 1rem; min-height: 0;
+    box-shadow: 0 6px 22px rgba(0,0,0,.25);
+}
+.onair .ad-label {
+    writing-mode: horizontal-tb; transform: none;
+    border-left: 0; border-bottom: 1px solid var(--line);
+    padding: .3rem .9rem; font-size: .68rem;
+}
+.onair .ad-item {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "brand" "msg" "actions";
+    gap: .45rem; padding: 1rem 1.1rem 1.1rem;
+    min-height: 210px; align-content: start;
+}
+.onair .ad-item .ad-brand { font-size: clamp(1.3rem, 1rem + .6vw, 1.6rem); align-self: start; }
+.onair .ad-item .ad-msg { font-size: 1rem; line-height: 1.45; }
+.onair .ad-item .ad-actions {
+    display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem;
+    margin-top: .35rem; text-align: left;
+}
+.onair .ad-item .ad-wa { font-size: .95rem; padding: .65rem 1.1rem; }
+.onair .ad-item .ad-tel { font-size: 1.15rem; }
+.onair .onair-sponsor { margin-top: .8rem; }
+/* Tableta y celular: la publicidad sale justo debajo del video */
+@media (max-width: 1000px) {
+    .onair .ad-ticker, .onair .onair-sponsor { grid-column: 1 / -1; }
+    .onair .ad-ticker { grid-row: 1; margin: 0 0 1.1rem; }
+    .onair .onair-next { grid-row: 2 / span 5; }
+    .onair .ad-item { min-height: 0; }
+}
+@media (max-width: 760px) {
+    .onair .ad-ticker { order: -1; margin: .25rem 0 1rem; }
 }
