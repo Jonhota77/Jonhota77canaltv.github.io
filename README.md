@@ -23,6 +23,12 @@ Por **Jonh Jota Soluciones** · Ipiales, Nariño, Colombia.
 ## Canales (sección "Canales" de la página)
 Además de **Retrofuturo 24/7** (la parrilla por franjas), en `programacion.json` → `canales` puedes agregar canales temáticos. Cada uno lleva `id`, `marca` (lo que se lee grande en su placa), `nombre`, `descripcion`, `fuente`, `color` y un `canal` (ID UC...) o `lista` de YouTube. Para ocultar uno sin borrarlo: `"activo": false`.
 
+## Transmitir en vivo desde tu canal de YouTube
+1. En `programacion.json` → `enVivo` → `canal`, pon el ID de tu canal (empieza por `UC`). Se pone una sola vez.
+2. Cuando vayas a transmitir: en GitHub abre `programacion.json`, pulsa el lápiz ✏️, cambia `"transmitiendo": false` por `true` y pulsa **Commit changes**. En 1 a 2 minutos todos los visitantes entran directo a tu transmisión.
+3. Al terminar, vuelve a poner `false`.
+Mientras está en `false`, la tarjeta "En vivo" aparece como "Sin transmisión ahora".
+
 ## 1. Tres formas de poner contenido en el canal
 
 ### A) Lista de reproducción de YouTube (la más fácil)

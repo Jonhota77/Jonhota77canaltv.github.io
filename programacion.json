@@ -1,6 +1,14 @@
 {
   "_ayuda": "Parrilla del canal TV 24/7 por franjas horarias (hora de Colombia). Cada franja muestra un canal oficial de YouTube ('canal' = ID que empieza por UC) o una lista de reproducción ('lista' = ID después de list= en la URL). Solo usa canales oficiales que tengan los derechos. Para activar una franja pendiente: pon su 'lista', cambia 'activo' a true y ajusta las horas para que no se cruce con otra.",
   "zonaHoraria": "America/Bogota",
+  "_enVivo": "Tu canal de YouTube para transmisiones en directo. Pon tu ID de canal (empieza por UC) en 'canal'. Cuando vayas a transmitir cambia 'transmitiendo' a true; al terminar, vuelve a false.",
+  "enVivo": {
+    "nombre": "En vivo con Jonh Jota",
+    "marca": "En vivo",
+    "descripcion": "Transmisión en directo desde Ipiales, Nariño.",
+    "canal": "",
+    "transmitiendo": false
+  },
   "_canales": "Canales que aparecen en la sección Canales además de Retrofuturo 24/7. Cada uno muestra un canal oficial de YouTube ('canal' = ID UC...) o una lista ('lista'). 'color' es el color de su placa.",
   "canales": [
     {

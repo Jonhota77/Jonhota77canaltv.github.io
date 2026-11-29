@@ -399,8 +399,26 @@ function setIframe(url) {
 // ───────────────────────────────────────────
 let CHANNELS = [];
 
+// Canal de transmisiones en directo (programacion.json → enVivo)
+function liveConfig() {
+    const ev = programacion?.enVivo;
+    const canal = cleanId(ev?.canal);
+    if (!ev || !canal.startsWith("UC")) return null;
+    return {
+        id: "envivo",
+        marca: String(ev.marca || "En vivo"),
+        nombre: String(ev.nombre || "En vivo"),
+        descripcion: String(ev.descripcion || ""),
+        color: "var(--live)",
+        canal,
+        transmitiendo: ev.transmitiendo === true,
+    };
+}
+
 function buildChannels() {
     const list = [];
+    const live = liveConfig();
+    if (live?.transmitiendo) list.push(live);   // en directo: primero en la lista
     if (schedule) list.push({
         id: "tv247", marca: "24/7", nombre: "Retrofuturo 24/7",
         descripcion: "La parrilla del canal: documentales en la mañana y cine en la tarde y la noche.",
@@ -420,6 +438,7 @@ function buildChannels() {
             list: ytList,
         });
     }
+    if (live && !live.transmitiendo) list.push(live);   // sin directo: al final
     if (isAvailable("youtube")) list.push({ id: "youtube", marca: "YouTube", nombre: "Retrofuturo en YouTube", descripcion: "Nuestra señal en YouTube.", color: "#B3261E" });
     if (isAvailable("twitch"))  list.push({ id: "twitch",  marca: "Twitch",  nombre: "Retrofuturo en Twitch",  descripcion: "Nuestra señal en Twitch.",  color: "#5B3FA6" });
     return list;
@@ -435,6 +454,7 @@ function isAvailable(platform) {
     if (platform === "twitch")  return !!cleanId(CONFIG.twitch.channel);
     if (platform === "tv247")   return !!schedule;
     if (String(platform).startsWith("canal:")) return !!channelById(platform);
+    if (platform === "envivo") return !!channelById("envivo");
     return false;
 }
 
@@ -463,14 +483,16 @@ function renderChannelCards() {
         status.className = "channel-status";
         const dot = document.createElement("span");
         dot.className = "live-dot";
-        status.append(dot, document.createTextNode("En vivo"));
+        const offline = ch.id === "envivo" && !ch.transmitiendo;
+        if (offline) status.classList.add("is-off");
+        status.append(dot, document.createTextNode(offline ? "Sin transmisión ahora" : "En vivo"));
         const now = document.createElement("p");
         now.className = "channel-now";
         now.dataset.now = "";
         now.textContent = ch.fuente ? `Con ${ch.fuente}` : "";
         const desc = document.createElement("p");
         desc.className = "channel-desc";
-        desc.textContent = ch.descripcion;
+        desc.textContent = offline ? "Cuando estemos transmitiendo en directo, aquí podrás vernos." : ch.descripcion;
         const btn = document.createElement("button");
         btn.type = "button";
         btn.className = "btn-watch";
@@ -588,6 +610,21 @@ function loadPlatform(platform, animate = false) {
         if (platform === "tv247")       playTv247();
         else if (platform === "twitch") { setIframe(buildTwitchUrl()); renderOnAirChannel(ch); }
         else if (platform === "youtube") { setIframe(buildYouTubeUrl()); renderOnAirChannel(ch); }
+        else if (platform === "envivo") {
+            if (ch.transmitiendo) {
+                const p = new URLSearchParams({ channel: ch.canal, autoplay: "1", rel: "0", playsinline: "1", mute: CONFIG.youtube.mute ? "1" : "0" });
+                setIframe(`https://www.youtube.com/embed/live_stream?${p}`);
+                renderOnAirChannel(ch);
+            } else {
+                const off = document.createElement("div");
+                off.className = "off-air";
+                const msg = document.createElement("p");
+                msg.textContent = "No estamos transmitiendo en directo en este momento. Mientras tanto, mira Retrofuturo 24/7.";
+                off.append(msg);
+                $("video-inner").replaceChildren(off);
+                renderOnAirChannel({ ...ch, descripcion: "Sin transmisión ahora" });
+            }
+        }
         else {
             const p = new URLSearchParams({
                 list: ch.list, autoplay: "1", loop: "1", rel: "0",
@@ -815,6 +852,9 @@ function connect() {
 
     let saved = null;
     try { saved = localStorage.getItem("rd_platform"); } catch { /* modo privado */ }
+    const live = liveConfig();
+    if (live?.transmitiendo) saved = "envivo";               // el directo tiene prioridad
+    else if (saved === "envivo") saved = null;               // si no hay directo, no abrir una pantalla vacía
     if (CHANNELS.length) loadPlatform(saved || CHANNELS[0].id, false);
     renderGuide();
     setInterval(renderGuide, 30000);
