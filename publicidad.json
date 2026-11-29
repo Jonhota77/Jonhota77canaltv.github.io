@@ -1,0 +1,78 @@
+{
+  "_ayuda": "Anuncios de Retrofuturo Digital. Aparecen en la cinta debajo del video (rotan cada pocos segundos) y en la sección 'Servicios que te recomendamos'. Para quitar uno sin borrarlo pon \"activo\": false. 'whatsapp' es el número con el que abre el botón; 'telefonos' son los números que se muestran. 'patrocinios' une el título de una franja de programacion.json con el id de un anuncio.",
+  "segundosPorAnuncio": 9,
+  "whatsappAnunciantes": "573164309001",
+  "anuncios": [
+    {
+      "id": "gps",
+      "marca": "GPS Platform",
+      "mensaje": "Seguridad para tu vehículo: míralo en tiempo real desde tu celular, las 24 horas.",
+      "detalle": "Rastreo satelital para carros, motos y camionetas. Te ayudamos con el equipo y la instalación.",
+      "telefonos": [
+        "3164309001",
+        "3168614180"
+      ],
+      "whatsapp": "573164309001",
+      "textoWhatsapp": "Hola, vi el anuncio de GPS Platform en Retrofuturo Digital y quiero información.",
+      "color": "#0E2A5C"
+    },
+    {
+      "id": "software",
+      "marca": "Desarrollo de software",
+      "mensaje": "Desarrollo de software: dinos tu idea y nosotros la creamos.",
+      "detalle": "Aplicaciones para celular, páginas web y sistemas a la medida de tu negocio. Por Jonh Jota Soluciones.",
+      "telefonos": [
+        "3164309001",
+        "3168614180"
+      ],
+      "whatsapp": "573164309001",
+      "textoWhatsapp": "Hola, vi el anuncio en Retrofuturo Digital. Tengo una idea de software y quiero cotizar.",
+      "color": "#2F63B8"
+    },
+    {
+      "id": "bots",
+      "marca": "Bots para tu negocio",
+      "mensaje": "Desarrollo de bots para tus necesidades: que trabajen por ti las 24 horas.",
+      "detalle": "Automatiza la atención a tus clientes, avisos y tareas repetitivas. Por Jonh Jota Soluciones.",
+      "telefonos": [
+        "3164309001",
+        "3168614180"
+      ],
+      "whatsapp": "573164309001",
+      "textoWhatsapp": "Hola, vi el anuncio en Retrofuturo Digital y quiero un bot para mi negocio.",
+      "color": "#1D6B52"
+    },
+    {
+      "id": "compresores",
+      "marca": "Venta de compresores",
+      "mensaje": "Compresores para tu taller, negocio o casa. Pregunta por modelos y precios.",
+      "detalle": "Escríbenos y te asesoramos para que elijas el compresor que necesitas.",
+      "telefonos": [
+        "3164309001",
+        "3168614180"
+      ],
+      "whatsapp": "573164309001",
+      "textoWhatsapp": "Hola, vi el anuncio en Retrofuturo Digital y quiero información sobre compresores.",
+      "color": "#9A3412"
+    },
+    {
+      "id": "bipy",
+      "marca": "Bipy",
+      "mensaje": "Taxi, transporte intermunicipal, carga y domicilios en una sola app. Muy pronto en Ipiales.",
+      "detalle": "¿Eres conductor? Escríbenos y sé de los primeros en trabajar con Bipy.",
+      "telefonos": [
+        "3164309001",
+        "3168614180"
+      ],
+      "whatsapp": "573164309001",
+      "textoWhatsapp": "Hola, vi el anuncio de Bipy en Retrofuturo Digital y quiero más información.",
+      "color": "#5E4592"
+    }
+  ],
+  "patrocinios": {
+    "Noche de acción": "gps",
+    "Documentales del mediodía": "software",
+    "Documentales de trasnocho": "bots",
+    "Noche de risas": "bipy"
+  }
+}

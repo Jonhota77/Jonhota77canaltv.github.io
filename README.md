@@ -29,6 +29,12 @@ Además de **Retrofuturo 24/7** (la parrilla por franjas), en `programacion.json
 3. Al terminar, vuelve a poner `false`.
 Mientras está en `false`, la tarjeta "En vivo" aparece como "Sin transmisión ahora".
 
+## Publicidad (`publicidad.json`)
+- **anuncios**: cada anuncio tiene `marca`, `mensaje`, `detalle`, `telefonos`, `whatsapp` (con 57 adelante) y `textoWhatsapp` (el mensaje que se escribe solo al abrir WhatsApp). Rotan en la cinta debajo del video y aparecen en "Servicios que te recomendamos".
+- **patrocinios**: une el título de una franja con un anuncio, por ejemplo `"Noche de acción": "gps"`. Se muestra como "Presentado por…" en el panel "En vivo ahora".
+- Para quitar un anuncio sin borrarlo: `"activo": false`.
+- ⚠️ Regla de YouTube: nada puede ir **encima** del reproductor. Por eso toda la publicidad va alrededor del video.
+
 ## 1. Tres formas de poner contenido en el canal
 
 ### A) Lista de reproducción de YouTube (la más fácil)

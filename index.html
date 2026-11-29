@@ -35,7 +35,7 @@
     <!-- Antes aquí había un enlace a un video de YouTube puesto como hoja de estilos:
          por eso las fuentes Orbitron / Share Tech Mono / Exo 2 nunca cargaban. -->
     <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=13">
+    <link rel="stylesheet" href="styles.css?v=14">
 </head>
 <body>
 <a class="skip" href="#en-vivo">Saltar al canal en vivo</a>
@@ -62,7 +62,7 @@
             <a href="#canales">Canales</a>
             <a href="#noticias">En vivo 24 h</a>
             <a href="#programacion">Programación</a>
-            <a href="#compartir">Compartir</a>
+            <a href="#servicios">Anúnciate</a>
         </nav>
 
         <div class="masthead-actions">
@@ -90,20 +90,27 @@
                             <p>Sintonizando la señal…</p>
                         </div>
                     </div>
-                    <!-- Logo del canal en pantalla, como en TV -->
-                    <div class="channel-bug" aria-hidden="true">
-                        <span class="bug-live">EN VIVO</span>
-                        <span id="watermark-text">Retrofuturo</span>
-                    </div>
-                    <!-- Rótulo inferior "Ahora" -->
-                    <div class="now-playing" id="now-playing" hidden>
-                        <span class="now-tag">Ahora</span>
-                        <span class="now-title" id="now-title"></span>
-                    </div>
                     <div class="switching-overlay" id="switching-overlay">
                         <div class="switching-spinner"></div>
                         <span>Cambiando de canal…</span>
                     </div>
+                </div>
+
+                <!-- Rótulo del canal: va DEBAJO del video. YouTube no permite poner
+                     nada encima de su reproductor (Políticas para desarrolladores, III.I.6) -->
+                <div class="player-bar">
+                    <span class="bug-live">EN VIVO</span>
+                    <span class="bug-name" id="watermark-text">Retrofuturo</span>
+                    <span class="now-playing" id="now-playing" hidden>
+                        <span class="now-tag">Ahora</span>
+                        <span class="now-title" id="now-title"></span>
+                    </span>
+                </div>
+
+                <!-- Cinta de anuncios (publicidad.json) -->
+                <div class="ad-ticker" id="ad-ticker" hidden>
+                    <span class="ad-label">Publicidad</span>
+                    <div class="ad-slot" id="ad-slot" aria-live="off"></div>
                 </div>
             </div>
 
@@ -118,6 +125,8 @@
                     <h2>Más tarde</h2>
                     <ol class="guide-list" id="guide-list"></ol>
                 </div>
+
+                <a class="onair-sponsor" id="onair-sponsor" hidden target="_blank" rel="noopener noreferrer"></a>
 
                 <a class="onair-support" href="#apoyar">
                     <strong>Este canal es gratis gracias a tu apoyo.</strong>
@@ -160,6 +169,25 @@
             </div>
             <div class="timeline" id="timeline" aria-label="Franjas de programación de hoy">
                 <!-- Se llena desde script.js con programacion.json -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ══════════ SERVICIOS Y PUBLICIDAD ══════════ -->
+    <section class="section" id="servicios" hidden aria-labelledby="servicios-title">
+        <div class="wrap">
+            <div class="section-head">
+                <h2 id="servicios-title">Servicios que te recomendamos</h2>
+                <p>Negocios que hacen posible Retrofuturo Digital. Escríbeles directo por WhatsApp.</p>
+            </div>
+            <div class="services" id="services-grid" role="list"></div>
+
+            <div class="advertise">
+                <div>
+                    <h3>Anuncia tu negocio en Retrofuturo Digital</h3>
+                    <p>Pon tu marca en la cinta de anuncios, presenta una franja de la programación o recibe una mención en nuestras transmisiones en vivo.</p>
+                </div>
+                <a class="btn-advertise" id="btn-advertise" target="_blank" rel="noopener noreferrer" href="https://wa.me/573164309001">Quiero anunciar</a>
             </div>
         </div>
     </section>
@@ -258,6 +286,6 @@
     </div>
 </footer>
 
-<script src="script.js?v=13"></script>
+<script src="script.js?v=14"></script>
 </body>
 </html>
