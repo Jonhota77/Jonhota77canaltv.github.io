@@ -43,16 +43,16 @@
       "color": "#1D6B52"
     },
     {
-      "id": "compresores",
-      "marca": "Venta de compresores",
-      "mensaje": "Compresores para tu taller, negocio o casa. Pregunta por modelos y precios.",
-      "detalle": "Escríbenos y te asesoramos para que elijas el compresor que necesitas.",
+      "id": "computadores",
+      "marca": "Computadores y mantenimiento",
+      "mensaje": "Venta de computadores, memorias RAM y discos sólidos. Mantenimiento para que tu equipo vuelva a andar rápido.",
+      "detalle": "¿Tu computador está lento? Te ayudamos con mantenimiento, cambio a disco sólido y más memoria RAM. Por Jonh Jota Soluciones.",
       "telefonos": [
         "3164309001",
         "3168614180"
       ],
       "whatsapp": "573164309001",
-      "textoWhatsapp": "Hola, vi el anuncio en Retrofuturo Digital y quiero información sobre compresores.",
+      "textoWhatsapp": "Hola, vi el anuncio en Retrofuturo Digital y quiero información sobre computadores.",
       "color": "#9A3412"
     },
     {
