@@ -72,6 +72,37 @@
       "canal": "UCdPg1NZOb7vi2mDYH09z6PQ"
     }
   ],
+  "_directos": "Canales oficiales que transmiten EN VIVO las 24 horas (se muestra su directo actual). Probados: permiten verse dentro de la página y no están bloqueados en Colombia.",
+  "directos": [
+    {
+      "id": "rcn",
+      "nombre": "Noticias RCN",
+      "descripcion": "Noticias de Colombia y el mundo.",
+      "color": "#24408E",
+      "canal": "UCnr6pbeXJmkNQJ9PSYle7QQ"
+    },
+    {
+      "id": "france24",
+      "nombre": "France 24 Español",
+      "descripcion": "Información internacional las 24 horas.",
+      "color": "#0F6FA8",
+      "canal": "UCUdOoVWuWmgo1wByzcsyKDQ"
+    },
+    {
+      "id": "dw",
+      "nombre": "DW Español",
+      "descripcion": "Noticias y reportajes de Alemania para el mundo.",
+      "color": "#0B3D63",
+      "canal": "UCT4Jg8h03dD0iN3Pb5L0PMA"
+    },
+    {
+      "id": "euronews",
+      "nombre": "euronews en español",
+      "descripcion": "Actualidad de Europa y el mundo.",
+      "color": "#2A2E6E",
+      "canal": "UCyoGb3SMlTlB8CLGVH4c8Rw"
+    }
+  ],
   "porDefecto": {
     "titulo": "Cine en español",
     "genero": "PELÍCULAS",

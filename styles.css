@@ -505,3 +505,6 @@ button { font: inherit; color: inherit; cursor: pointer; }
     *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
     .now-playing { animation: none; }
 }
+
+/* Sección sin fondo pero separada por una línea */
+.section-line { border-top: 1px solid var(--line); }
