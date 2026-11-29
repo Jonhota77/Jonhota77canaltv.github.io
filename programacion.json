@@ -52,6 +52,24 @@
       "fuente": "Pocoyó Latino, canal oficial",
       "color": "#1B7FA3",
       "canal": "UCsgF-BQ-ZotYbLA6QeJuRVw"
+    },
+    {
+      "id": "accion",
+      "marca": "Acción",
+      "nombre": "Retrofuturo Acción",
+      "descripcion": "Películas de acción y suspenso en español latino.",
+      "fuente": "Adrenalina Pura TV Latam",
+      "color": "#9A3412",
+      "canal": "UCzmWjMOI7_ycJ3JFAXSrM7A"
+    },
+    {
+      "id": "comedia",
+      "marca": "Comedia",
+      "nombre": "Retrofuturo Comedia",
+      "descripcion": "Comedias completas dobladas al español.",
+      "fuente": "NetMovies Comedia",
+      "color": "#A1286A",
+      "canal": "UCdPg1NZOb7vi2mDYH09z6PQ"
     }
   ],
   "porDefecto": {
@@ -119,29 +137,19 @@
     },
     {
       "desde": "19:00",
-      "hasta": "00:00",
-      "titulo": "Cine de la noche",
-      "genero": "PELÍCULAS",
-      "fuente": "Cinetel Multimedia",
-      "canal": "UCRAFplJ4UGiN86otx8BS7EA"
+      "hasta": "21:00",
+      "titulo": "Noche de risas",
+      "genero": "COMEDIA",
+      "fuente": "NetMovies Comedia",
+      "canal": "UCdPg1NZOb7vi2mDYH09z6PQ"
     },
     {
-      "_nota": "PENDIENTE: lista con películas de acción en español de un canal oficial.",
-      "activo": false,
-      "desde": "20:00",
+      "desde": "21:00",
       "hasta": "00:00",
       "titulo": "Noche de acción",
       "genero": "ACCIÓN",
-      "lista": ""
-    },
-    {
-      "_nota": "PENDIENTE: lista con comedias en español de un canal oficial.",
-      "activo": false,
-      "desde": "14:00",
-      "hasta": "17:00",
-      "titulo": "Tarde de risas",
-      "genero": "COMEDIA",
-      "lista": ""
+      "fuente": "Adrenalina Pura TV Latam",
+      "canal": "UCzmWjMOI7_ycJ3JFAXSrM7A"
     }
   ]
 }
