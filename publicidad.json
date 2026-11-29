@@ -115,6 +115,20 @@
       "whatsapp": "573218517788",
       "textoWhatsapp": "Hola Yaqueline, vi tu anuncio en Retrofuturo Digital y quiero asesoría inmobiliaria.",
       "color": "#7A2C5E"
+    },
+    {
+      "id": "roberto",
+      "marca": "Roberto Carlos",
+      "lema": "Acarreos y arreglos, rápido y con confianza",
+      "accion": "Pide tu acarreo",
+      "mensaje": "Acarreos en motocarro Piaggio: llevo tu televisor, tu cama, tus cajas y lo que necesites. También hago arreglos de fontanería y reparaciones en apartamentos.",
+      "detalle": "Atiendo en las Torres de San Sebastián y en todo Ipiales, Nariño.",
+      "telefonos": [
+        "3164309001"
+      ],
+      "whatsapp": "573164309001",
+      "textoWhatsapp": "Hola Roberto Carlos, vi tu anuncio en Retrofuturo Digital y necesito un acarreo o un arreglo.",
+      "color": "#0E7490"
     }
   ],
   "patrocinios": {
