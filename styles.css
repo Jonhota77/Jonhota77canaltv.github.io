@@ -133,12 +133,18 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .studio {
     background: var(--navy);
     color: #fff;
-    padding-block: clamp(1rem, .5rem + 2vw, 2.25rem);
+    padding-block: clamp(.75rem, .4rem + 1.2vw, 1.5rem);
 }
+/* El estudio usa casi todo el ancho de la pantalla (no los 1200 px del resto) */
+.studio .wrap { max-width: 1760px; padding-inline: clamp(.75rem, .4rem + 1.2vw, 1.75rem); }
 .studio-grid {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 320px;
-    gap: clamp(1rem, .5rem + 1.5vw, 1.75rem);
+    /* El video crece todo lo posible, pero sin pasarse del alto de la pantalla:
+       ancho máx = (alto visible − menú − cinta de anuncios) × 16/9 */
+    grid-template-columns: minmax(0, calc((100vh - 285px) * 16 / 9)) minmax(260px, 340px);
+    grid-template-columns: minmax(0, calc((100svh - 285px) * 16 / 9)) minmax(260px, 340px);
+    justify-content: center;
+    gap: clamp(1rem, .5rem + 1.2vw, 1.75rem);
     align-items: start;
 }
 
@@ -489,7 +495,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
     margin-top: .75rem;
     background: #fff; color: var(--ink);
     border-radius: var(--r-sm); overflow: hidden;
-    min-height: 56px;
+    min-height: 84px;
 }
 .ad-label {
     display: flex; align-items: center;
@@ -500,11 +506,23 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .ad-slot { flex: 1; min-width: 0; }
 .ad-item {
     display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: .3rem 1rem;
-    height: 100%; padding: .6rem .9rem;
-    border-left: 5px solid var(--ad-color, var(--navy));
+    height: 100%; padding: .85rem 1.25rem; gap: .25rem 1.4rem;
+    border-left: 7px solid var(--ad-color, var(--navy));
+    /* Marca arriba, mensaje debajo; WhatsApp y teléfonos en su columna a la derecha */
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "brand actions" "msg actions";
 }
-.ad-item .ad-brand { font-family: var(--f-display); font-weight: 800; font-stretch: 110%; color: var(--ad-color, var(--navy)); white-space: nowrap; }
-.ad-item .ad-msg { font-size: var(--t-sm); line-height: 1.35; }
+.ad-item .ad-brand { grid-area: brand; align-self: end; }
+.ad-item .ad-msg { grid-area: msg; align-self: start; }
+.ad-item .ad-actions {
+    grid-area: actions;
+    display: grid; grid-auto-flow: row; justify-items: stretch; text-align: center;
+}
+.ad-item .ad-brand { font-family: var(--f-display); font-weight: 800; font-stretch: 110%; font-size: clamp(1.15rem, .9rem + .7vw, 1.6rem); line-height: 1.1; color: var(--ad-color, var(--navy)); }
+.ad-item .ad-msg { font-size: clamp(.95rem, .85rem + .3vw, 1.12rem); line-height: 1.4; }
+.ad-item .ad-wa { font-size: var(--t-sm); padding: .6rem 1rem; }
+.ad-item .ad-tel { font-size: clamp(1rem, .9rem + .3vw, 1.2rem); }
+.ad-item .ad-actions { gap: .3rem; }
 .ad-actions { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; }
 .ad-wa {
     background: #1E9E5A; color: #fff; text-decoration: none; font-weight: 700; font-size: var(--t-xs);
@@ -556,7 +574,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 @media (max-width: 760px) {
     .ad-ticker { flex-direction: column; }
-    .ad-item { grid-template-columns: minmax(0, 1fr); gap: .25rem; padding: .7rem .8rem; }
+    .ad-item { grid-template-columns: minmax(0, 1fr); grid-template-areas: "brand" "msg" "actions"; gap: .35rem; padding: .8rem .9rem; }
+    .ad-item .ad-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .9rem; }
     .ad-label { writing-mode: horizontal-tb; transform: none; border-left: 0; border-bottom: 1px solid var(--line); padding: .2rem .8rem; }
     .now-title { max-width: 26ch; }
 }
