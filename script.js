@@ -117,6 +117,7 @@ window.copyNumber = copyNumber;
 //  se calcula con el reloj a partir de la fecha "inicio".
 // ═══════════════════════════════════════════
 let schedule = null;        // { inicio: ms, total: s, items: [...] }
+let programacion = null;    // programacion.json completo (incluye "canales")
 let tvTimer  = null;
 
 async function loadSchedule() {
@@ -124,6 +125,7 @@ async function loadSchedule() {
         const res = await fetch(CONFIG.tv247.archivo, { cache: "no-cache" });
         if (!res.ok) return null;
         const data = await res.json();
+        programacion = data;
         if (Array.isArray(data.franjas)) return parseFranjas(data);
         const items = (data.items || [])
             .filter(it => it && it.activo !== false)
@@ -153,6 +155,7 @@ async function loadSchedule() {
 //  Cada franja muestra un canal o una lista de reproducción de YouTube.
 //  No hace falta saber la duración de cada video.
 // ───────────────────────────────────────────
+const sentenceCase = (t) => { t = String(t || "").trim().toLocaleLowerCase("es"); return t ? t[0].toLocaleUpperCase("es") + t.slice(1) : ""; };
 const hhmmToMin = (t) => { const [h, m] = String(t || "0:0").split(":").map(Number); return ((h || 0) * 60 + (m || 0)) % 1440; };
 
 function ytListFrom(f) {
@@ -165,7 +168,7 @@ function ytListFrom(f) {
 function parseFranjas(data) {
     const norm = (f) => f && ({
         titulo: String(f.titulo || "Programación"),
-        genero: String(f.genero || ""),
+        genero: sentenceCase(f.genero),
         fuente: String(f.fuente || ""),
         desde:  hhmmToMin(f.desde),
         hasta:  hhmmToMin(f.hasta),
@@ -208,40 +211,41 @@ function franjaActual() {
 
 function renderGuideFranjas() {
     const { franja, minuto, restanteMin, esDefecto } = franjaActual();
-    $("guide-now-title").textContent = (franja.genero ? franja.genero + " · " : "") + franja.titulo;
-    $("guide-now-time").textContent = esDefecto ? "" : `${fmtMin(franja.desde)} – ${fmtMin(franja.hasta)}`;
+    $("guide-now-title").textContent = franja.titulo;
     const total = esDefecto ? 0 : minHasta(franja.desde, franja.hasta);
+    $("guide-now-time").textContent = esDefecto
+        ? (franja.fuente ? `Con ${franja.fuente}` : "")
+        : `De ${fmtMin(franja.desde)} a ${fmtMin(franja.hasta)}${franja.fuente ? `, con ${franja.fuente}` : ""}`;
     $("guide-progress").style.width = total ? `${((total - restanteMin) / total) * 100}%` : "0%";
 
     const list = $("guide-list");
     list.replaceChildren();
-    // Próximas franjas ordenadas a partir de ahora
     const prox = schedule.franjas
         .filter(f => f !== franja)
         .sort((a, b) => minHasta(minuto, a.desde) - minHasta(minuto, b.desde));
-    for (const f of prox.slice(0, 6)) {
+    for (const f of prox.slice(0, 3)) {
         const li = document.createElement("li");
         const time = document.createElement("span");
         time.className = "guide-time";
         time.textContent = fmtMin(f.desde);
-        li.append(time);
+        const title = document.createElement("span");
+        title.className = "guide-title";
+        title.textContent = f.titulo;
+        li.append(time, title);
         if (f.genero) {
             const tag = document.createElement("span");
             tag.className = "guide-genre";
             tag.textContent = f.genero;
             li.append(tag);
         }
-        const title = document.createElement("span");
-        title.className = "guide-title";
-        title.textContent = f.titulo + (f.fuente ? ` (${f.fuente})` : "");
-        li.append(title);
         list.appendChild(li);
     }
+    $("onair-next").hidden = !prox.length;
 }
 
 function playFranjas() {
     const { franja, usar, restanteMin } = franjaActual();
-    $("now-title").textContent = (franja.genero ? franja.genero + " · " : "") + franja.titulo;
+    $("now-title").textContent = franja.titulo;
     $("now-playing").hidden = false;
     const p = new URLSearchParams({
         list: usar.list, autoplay: "1", loop: "1", rel: "0",
@@ -266,7 +270,10 @@ function whatsOn(now = Date.now()) {
 }
 
 function renderGuide() {
+    renderTimeline();
+    updateChannelCards();
     if (!schedule) return;
+    if (currentPlatform !== "tv247") return;
     if (schedule.modo === "franjas") return renderGuideFranjas();
     const cur = whatsOn();
     $("guide-now-title").textContent = (cur.item.genero ? cur.item.genero + " · " : "") + cur.item.titulo;
@@ -385,6 +392,41 @@ function setIframe(url) {
     $("video-inner").replaceChildren(f);
 }
 
+// ───────────────────────────────────────────
+//  CANALES
+//  "tv247" = la parrilla · "canal:<id>" = canales de programacion.json
+//  "youtube" / "twitch" = solo si están configurados en CONFIG
+// ───────────────────────────────────────────
+let CHANNELS = [];
+
+function buildChannels() {
+    const list = [];
+    if (schedule) list.push({
+        id: "tv247", marca: "24/7", nombre: "Retrofuturo 24/7",
+        descripcion: "La parrilla del canal: documentales en la mañana y cine en la tarde y la noche.",
+        color: "var(--ch-247)",
+    });
+    for (const c of (programacion?.canales || [])) {
+        if (!c || c.activo === false) continue;
+        const ytList = ytListFrom(c);
+        if (!ytList || !cleanId(c.id)) continue;
+        list.push({
+            id: "canal:" + cleanId(c.id),
+            marca: String(c.marca || c.nombre || "Canal"),
+            nombre: String(c.nombre || "Canal"),
+            descripcion: String(c.descripcion || ""),
+            fuente: String(c.fuente || ""),
+            color: /^#[0-9a-f]{3,8}$/i.test(c.color || "") ? c.color : "var(--navy-2)",
+            list: ytList,
+        });
+    }
+    if (isAvailable("youtube")) list.push({ id: "youtube", marca: "YouTube", nombre: "Retrofuturo en YouTube", descripcion: "Nuestra señal en YouTube.", color: "#B3261E" });
+    if (isAvailable("twitch"))  list.push({ id: "twitch",  marca: "Twitch",  nombre: "Retrofuturo en Twitch",  descripcion: "Nuestra señal en Twitch.",  color: "#5B3FA6" });
+    return list;
+}
+
+const channelById = (id) => CHANNELS.find(c => c.id === id);
+
 function isAvailable(platform) {
     if (platform === "youtube") {
         const yt = CONFIG.youtube;
@@ -392,59 +434,173 @@ function isAvailable(platform) {
     }
     if (platform === "twitch")  return !!cleanId(CONFIG.twitch.channel);
     if (platform === "tv247")   return !!schedule;
+    if (String(platform).startsWith("canal:")) return !!channelById(platform);
     return false;
 }
 
+function renderChannelCards() {
+    const grid = $("channel-grid");
+    grid.replaceChildren();
+    for (const ch of CHANNELS) {
+        const card = document.createElement("article");
+        card.className = "channel";
+        card.setAttribute("role", "listitem");
+        card.dataset.platform = ch.id;
+        card.style.setProperty("--plate", ch.color);
+
+        const plate = document.createElement("div");
+        plate.className = "channel-plate";
+        const pn = document.createElement("span");
+        pn.className = "plate-name";
+        const small = document.createElement("small");
+        small.textContent = "Retrofuturo";
+        pn.append(small, document.createTextNode(ch.marca));
+        plate.append(pn);
+
+        const body = document.createElement("div");
+        body.className = "channel-body";
+        const status = document.createElement("p");
+        status.className = "channel-status";
+        const dot = document.createElement("span");
+        dot.className = "live-dot";
+        status.append(dot, document.createTextNode("En vivo"));
+        const now = document.createElement("p");
+        now.className = "channel-now";
+        now.dataset.now = "";
+        now.textContent = ch.fuente ? `Con ${ch.fuente}` : "";
+        const desc = document.createElement("p");
+        desc.className = "channel-desc";
+        desc.textContent = ch.descripcion;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "btn-watch";
+        btn.textContent = "Ver en vivo";
+        btn.setAttribute("aria-label", `Ver ${ch.nombre} en vivo`);
+        btn.addEventListener("click", () => {
+            if (ch.id !== currentPlatform) loadPlatform(ch.id, true);
+            $("en-vivo").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+        });
+        body.append(status, now, desc, btn);
+        card.append(plate, body);
+        grid.append(card);
+    }
+}
+
+function updateChannelCards() {
+    document.querySelectorAll(".channel").forEach(card => {
+        const active = card.dataset.platform === currentPlatform;
+        card.classList.toggle("is-active", active);
+        const btn = card.querySelector(".btn-watch");
+        btn.textContent = active ? "Viendo ahora" : "Ver en vivo";
+        btn.setAttribute("aria-pressed", active ? "true" : "false");
+        if (card.dataset.platform === "tv247" && schedule?.modo === "franjas") {
+            card.querySelector("[data-now]").textContent = "Ahora: " + franjaActual().franja.titulo;
+        }
+    });
+}
+
+// Línea de tiempo de hoy (modo franjas)
+function renderTimeline() {
+    const box = $("timeline");
+    if (!box) return;
+    if (!schedule || schedule.modo !== "franjas") { $("programacion").hidden = true; return; }
+    $("programacion").hidden = false;
+
+    const colorDe = (g) => /docu/i.test(g) ? "var(--ch-doc)" : /pel|cine/i.test(g) ? "var(--ch-cine)" : "var(--ch-247)";
+    const m = minutoActual(schedule.zona);
+    const { franja: actual } = franjaActual();
+    box.replaceChildren();
+
+    const scale = document.createElement("div");
+    scale.className = "tl-scale";
+    scale.setAttribute("aria-hidden", "true");
+    for (const h of ["00:00", "06:00", "12:00", "18:00"]) { const s = document.createElement("span"); s.textContent = h; scale.append(s); }
+
+    const bar = document.createElement("div");
+    bar.className = "tl-bar";
+    bar.setAttribute("aria-hidden", "true");
+    for (const f of schedule.franjas) {
+        const len = minHasta(f.desde, f.hasta);
+        const tramos = f.desde + len > 1440 ? [[f.desde, 1440 - f.desde], [0, f.desde + len - 1440]] : [[f.desde, len]];
+        for (const [ini, dur] of tramos) {
+            const b = document.createElement("div");
+            b.className = "tl-block" + (f === actual ? " is-now" : "");
+            b.style.left = `${(ini / 1440) * 100}%`;
+            b.style.width = `${(dur / 1440) * 100}%`;
+            b.style.background = colorDe(f.genero);
+            const t = document.createElement("strong"); t.textContent = f.titulo;
+            const h = document.createElement("span"); h.textContent = `${fmtMin(f.desde)} – ${fmtMin(f.hasta)}`;
+            b.append(t, h);
+            bar.append(b);
+        }
+    }
+    const now = document.createElement("div");
+    now.className = "tl-now";
+    now.style.left = `${(m / 1440) * 100}%`;
+    bar.append(now);
+
+    // Versión en lista (celulares y lectores de pantalla)
+    const list = document.createElement("ol");
+    list.className = "tl-list";
+    for (const f of [...schedule.franjas].sort((a, b) => a.desde - b.desde)) {
+        const li = document.createElement("li");
+        if (f === actual) li.className = "is-now";
+        li.style.setProperty("--plate", colorDe(f.genero));
+        const hrs = document.createElement("span");
+        hrs.className = "tl-hours";
+        hrs.textContent = `${fmtMin(f.desde)} – ${fmtMin(f.hasta)}`;
+        const txt = document.createElement("span");
+        const strong = document.createElement("strong");
+        strong.textContent = f.titulo;
+        txt.append(strong);
+        if (f === actual) { const tag = document.createElement("span"); tag.className = "tl-now-tag"; tag.textContent = "Ahora"; txt.append(tag); }
+        if (f.fuente) txt.append(document.createElement("br"), document.createTextNode(`${f.genero ? f.genero + ", con " : "Con "}${f.fuente}`));
+        li.append(hrs, txt);
+        list.append(li);
+    }
+    box.append(scale, bar, list);
+}
+
+// Panel "En vivo ahora" para canales que no son la parrilla
+function renderOnAirChannel(ch) {
+    $("guide-now-title").textContent = ch.descripcion || ch.nombre;
+    $("guide-now-time").textContent = ch.fuente ? `Con ${ch.fuente}` : "";
+    $("guide-progress").style.width = "0%";
+    $("onair-next").hidden = true;
+}
+
 function loadPlatform(platform, animate = false) {
-    if (!isAvailable(platform)) platform = schedule ? "tv247" : (isAvailable("twitch") ? "twitch" : "youtube");
+    if (!isAvailable(platform)) platform = CHANNELS[0]?.id || "youtube";
     currentPlatform = platform;
     try { localStorage.setItem("rd_platform", platform); } catch { /* modo privado */ }
+    const ch = channelById(platform) || { nombre: "Retrofuturo Digital", marca: "Retrofuturo" };
 
     clearTimeout(tvTimer);
     if (animate) switchOverlay.classList.add("show");
 
-    videoShell.classList.remove("youtube", "twitch", "tv247");
-    videoShell.classList.add(platform);
-    watermarkText.textContent = CONFIG[platform].label;
+    videoShell.dataset.platform = platform;
+    watermarkText.textContent = ch.nombre;
+    $("onair-channel").textContent = ch.nombre;
     $("now-playing").hidden = true;
-
-    document.querySelectorAll(".platform-btn").forEach(btn => {
-        const active = btn.dataset.platform === platform;
-        btn.classList.toggle("active", active);
-        btn.setAttribute("aria-pressed", active ? "true" : "false");
-    });
+    updateChannelCards();
 
     setTimeout(() => {
         if (platform === "tv247")       playTv247();
-        else if (platform === "twitch") setIframe(buildTwitchUrl());
-        else                            setIframe(buildYouTubeUrl());
+        else if (platform === "twitch") { setIframe(buildTwitchUrl()); renderOnAirChannel(ch); }
+        else if (platform === "youtube") { setIframe(buildYouTubeUrl()); renderOnAirChannel(ch); }
+        else {
+            const p = new URLSearchParams({
+                list: ch.list, autoplay: "1", loop: "1", rel: "0",
+                modestbranding: "1", playsinline: "1", mute: CONFIG.youtube.mute ? "1" : "0",
+            });
+            setIframe(`https://www.youtube.com/embed/videoseries?${p}`);
+            renderOnAirChannel(ch);
+            $("now-title").textContent = ch.nombre;
+            $("now-playing").hidden = false;
+        }
         setTimeout(() => switchOverlay.classList.remove("show"), 550);
     }, animate ? 480 : 0);
 }
-
-document.querySelectorAll(".platform-btn").forEach(btn => {
-    btn.addEventListener("click", () => {
-        if (btn.dataset.platform !== currentPlatform) loadPlatform(btn.dataset.platform, true);
-    });
-});
-
-
-// ═══════════════════════════════════════════
-//  TABS
-// ═══════════════════════════════════════════
-function showTab(target) {
-    document.querySelectorAll(".tab-btn").forEach(b => {
-        const on = b.dataset.tab === target;
-        b.classList.toggle("active", on);
-        b.setAttribute("aria-selected", on ? "true" : "false");
-    });
-    document.querySelectorAll(".tab-panel").forEach(p => {
-        p.classList.toggle("active", p.id === `tab-${target}`);
-    });
-}
-document.querySelectorAll(".tab-btn").forEach(btn => {
-    btn.addEventListener("click", () => showTab(btn.dataset.tab));
-});
 
 
 // ═══════════════════════════════════════════
@@ -510,8 +666,8 @@ function drawChart() {
     const step = W / (MAX_HIST - 1);
  
     const grad = chartCtx.createLinearGradient(0, 0, 0, H);
-    grad.addColorStop(0, "rgba(0,240,255,0.2)");
-    grad.addColorStop(1, "rgba(0,240,255,0)");
+    grad.addColorStop(0, "rgba(47,99,184,0.18)");
+    grad.addColorStop(1, "rgba(47,99,184,0)");
  
     chartCtx.beginPath();
     chartHistory.forEach((v, i) => {
@@ -531,9 +687,9 @@ function drawChart() {
         const y = H - (v / max) * (H - 4) - 2;
         i === 0 ? chartCtx.moveTo(x, y) : chartCtx.lineTo(x, y);
     });
-    chartCtx.strokeStyle = "#00f0ff";
+    chartCtx.strokeStyle = "#2F63B8";
     chartCtx.lineWidth   = 1.5;
-    chartCtx.shadowColor = "#00f0ff";
+    chartCtx.shadowColor = "transparent";
     chartCtx.shadowBlur  = 4;
     chartCtx.stroke();
     chartCtx.shadowBlur  = 0;
@@ -630,14 +786,10 @@ function connect() {
 (async function boot() {
     initShare();
 
-    // Señal Twitch solo si hay canal configurado
-    document.querySelector('[data-platform="twitch"]').hidden  = !isAvailable("twitch");
-    document.querySelector('[data-platform="youtube"]').hidden = !isAvailable("youtube");
-
     // Contador de audiencia solo si hay servidor configurado
     if (CONFIG.wsUrl) {
         $("viewer-badge").hidden = false;
-        document.querySelector('[data-tab="counter"]').hidden = false;
+        $("audiencia").hidden = false;
         const elTotal = $("stat-total");
         if (elTotal) elTotal.textContent = "1";
         initChart();
@@ -652,17 +804,18 @@ function connect() {
         });
     }
 
-    // Programación 24/7
+    // Programación y canales
     schedule = await loadSchedule();
-    if (schedule) {
-        document.querySelector('[data-platform="tv247"]').hidden = false;
-        document.querySelector('[data-tab="guide"]').hidden = false;
-        showTab("guide");
-        renderGuide();
-        setInterval(renderGuide, 30000);
+    CHANNELS = buildChannels();
+    renderChannelCards();
+    if (!CHANNELS.length) {
+        $("canales").hidden = true;
+        $("video-inner").querySelector(".off-air p").textContent = "El canal no está transmitiendo en este momento. Vuelve pronto.";
     }
 
     let saved = null;
     try { saved = localStorage.getItem("rd_platform"); } catch { /* modo privado */ }
-    loadPlatform(saved || (schedule ? "tv247" : "youtube"), false);
+    if (CHANNELS.length) loadPlatform(saved || CHANNELS[0].id, false);
+    renderGuide();
+    setInterval(renderGuide, 30000);
 })();

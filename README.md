@@ -20,6 +20,9 @@ Por **Jonh Jota Soluciones** · Ipiales, Nariño, Colombia.
 
 ---
 
+## Canales (sección "Canales" de la página)
+Además de **Retrofuturo 24/7** (la parrilla por franjas), en `programacion.json` → `canales` puedes agregar canales temáticos. Cada uno lleva `id`, `marca` (lo que se lee grande en su placa), `nombre`, `descripcion`, `fuente`, `color` y un `canal` (ID UC...) o `lista` de YouTube. Para ocultar uno sin borrarlo: `"activo": false`.
+
 ## 1. Tres formas de poner contenido en el canal
 
 ### A) Lista de reproducción de YouTube (la más fácil)
