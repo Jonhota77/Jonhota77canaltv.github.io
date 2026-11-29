@@ -311,6 +311,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .channel-body { display: flex; flex-direction: column; gap: .3rem; padding: 1rem 1.1rem 1.1rem; flex: 1; }
 .channel-status { display: flex; align-items: center; gap: .45rem; font-size: var(--t-xs); font-weight: 700; color: var(--live); }
 .channel-status .live-dot { width: 8px; height: 8px; animation: none; }
+.channel-status.is-off { color: var(--ink-soft); }
+.channel-status.is-off .live-dot { background: #B9C2D0; box-shadow: none; }
 .channel-desc { font-size: var(--t-sm); color: var(--ink-soft); }
 .channel-now { font-size: var(--t-sm); font-weight: 700; color: var(--ink); }
 
