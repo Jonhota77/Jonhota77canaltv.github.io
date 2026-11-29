@@ -78,25 +78,25 @@
     },
     {
       "id": "tecniprint",
-      "activo": false,
-      "_pendiente": "Falta el teléfono de Tecniprint. Ponlo en 'telefonos' y 'whatsapp' (con 57 adelante) y quita la línea \"activo\": false.",
       "marca": "Tecniprint",
       "mensaje": "Tu impresora y tu computador, en buenas manos. Venta y reparación en Ipiales.",
       "detalle": "Atendemos a todo Nariño, al resto de Colombia y al Ecuador.",
-      "telefonos": [],
-      "whatsapp": "",
+      "telefonos": [
+        "3136514767"
+      ],
+      "whatsapp": "573136514767",
       "textoWhatsapp": "Hola, vi el anuncio de Tecniprint en Retrofuturo Digital y necesito ayuda con mi impresora o computador.",
       "color": "#0F6E56"
     },
     {
       "id": "yaqueline",
-      "activo": false,
-      "_pendiente": "Falta el teléfono de Yaqueline Barón. Ponlo en 'telefonos' y 'whatsapp' (con 57 adelante) y quita la línea \"activo\": false.",
       "marca": "Yaqueline Barón, agente inmobiliaria",
       "mensaje": "El hogar que buscas empieza con una buena asesoría.",
       "detalle": "Te acompaño a comprar, vender o arrendar tu casa, apartamento, lote o local, con confianza de principio a fin.",
-      "telefonos": [],
-      "whatsapp": "",
+      "telefonos": [
+        "3218517788"
+      ],
+      "whatsapp": "573218517788",
       "textoWhatsapp": "Hola Yaqueline, vi tu anuncio en Retrofuturo Digital y quiero asesoría inmobiliaria.",
       "color": "#7A2C5E"
     }
@@ -106,6 +106,8 @@
     "Documentales del mediodía": "software",
     "Documentales de trasnocho": "bots",
     "Noche de risas": "bipy",
-    "Fe y familia": "dini"
+    "Fe y familia": "dini",
+    "Mañana infantil con Plaza Sésamo": "tecniprint",
+    "Tarde infantil con Superlibro": "yaqueline"
   }
 }
