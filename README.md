@@ -42,7 +42,19 @@ La lista se repite en bucle sola.
    ```
 La página mostrará automáticamente lo que estés transmitiendo en ese momento.
 
-### C) Canal TV 24/7 con parrilla (`programacion.json`)
+### C) Canal TV 24/7 por franjas horarias (`programacion.json`) — **modo actual**
+Como la TV real: según la hora de Colombia se muestra un canal oficial de YouTube o una lista de reproducción.
+```json
+{ "desde": "06:00", "hasta": "12:00", "titulo": "Documentales", "genero": "DOCUMENTAL", "canal": "UCxxxx" }
+{ "desde": "20:00", "hasta": "00:00", "titulo": "Noche de acción", "genero": "ACCIÓN", "lista": "PLxxxx" }
+```
+- `canal`: ID del canal (empieza por `UC`); se muestran sus videos subidos.
+- `lista`: ID de una lista de reproducción (lo que va después de `list=`). Puedes crear listas en tu cuenta de YouTube con videos de canales oficiales.
+- Si dos franjas se cruzan, gana la que está más abajo en el archivo.
+- Fuera de cualquier franja se muestra `porDefecto`.
+
+### D) Parrilla exacta con archivos de video (modo `items`)
+Si en vez de `franjas` el archivo tiene `items`, funciona con programas de duración exacta:
 Funciona como un canal de TV real **sin servidor**: todos ven lo mismo a la misma hora y la guía muestra “Ahora” y “A continuación”.
 Cada programa:
 ```json
@@ -54,6 +66,8 @@ Cada programa:
 - Cuando `items` tiene al menos un programa, aparecen el botón **TV 24/7** y la pestaña **Programación**.
 
 ## 2. ⚠️ Qué películas se pueden transmitir (legal)
+> Películas en **español**: casi no hay de dominio público y los doblajes tienen derechos propios. Lo legal es mostrar canales oficiales de YouTube que tienen la licencia (p. ej. Cinetel Multimedia, DW Documental) mediante el reproductor de YouTube, sin descargar ni volver a subir nada.
+
 Transmitir películas comerciales sin licencia viola derechos de autor: YouTube las bloquea, da *strikes* y puede cerrar el canal. Contenido que **sí** puedes usar:
 - **Tu propio contenido** (programas, entrevistas, música propia, eventos locales con permiso).
 - **Dominio público:** películas clásicas cuyos derechos expiraron. La colección *Feature Films* de **archive.org** tiene muchas; revisa la licencia de cada una.

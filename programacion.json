@@ -1,102 +1,67 @@
 {
-  "_ayuda": "Parrilla del canal TV 24/7. Todas estas películas son de dominio público (archive.org y Wikimedia Commons). Para agregar otra, copia un bloque y cambia titulo, url y duracion (H:MM:SS exacta). Para quitar una sin borrarla agrega \"activo\": false.",
-  "inicio": "2026-11-29T00:00:00-05:00",
-  "items": [
+  "_ayuda": "Parrilla del canal TV 24/7 por franjas horarias (hora de Colombia). Cada franja muestra un canal oficial de YouTube ('canal' = ID que empieza por UC) o una lista de reproducción ('lista' = ID después de list= en la URL). Solo usa canales oficiales que tengan los derechos. Para activar una franja pendiente: pon su 'lista', cambia 'activo' a true y ajusta las horas para que no se cruce con otra.",
+  "zonaHoraria": "America/Bogota",
+
+  "porDefecto": {
+    "titulo": "Cine en español",
+    "genero": "PELÍCULAS",
+    "fuente": "Cinetel Multimedia",
+    "canal": "UCRAFplJ4UGiN86otx8BS7EA"
+  },
+
+  "franjas": [
     {
-      "genero": "ACCIÓN",
-      "titulo": "El ángel y el pistolero (1947)",
-      "descripcion": "Western con John Wayne: un pistolero herido es cuidado por una familia cuáquera.",
-      "tipo": "video",
-      "url": "https://archive.org/download/angel_and_the_badman/angel_and_the_badman.mp4",
-      "duracion": "1:39:31"
-    },
-    {
-      "genero": "COMEDIA",
-      "titulo": "Luna nueva / His Girl Friday (1940)",
-      "descripcion": "Comedia rápida de periodistas con Cary Grant y Rosalind Russell.",
-      "tipo": "video",
-      "url": "https://archive.org/download/his_girl_friday/his_girl_friday.mp4",
-      "duracion": "1:31:44"
-    },
-    {
+      "desde": "06:00", "hasta": "12:00",
+      "titulo": "Documentales de la mañana",
       "genero": "DOCUMENTAL",
-      "titulo": "Nanuk, el esquimal (1922)",
-      "descripcion": "Clásico documental sobre la vida de una familia inuit en el Ártico. Cine mudo.",
-      "tipo": "video",
-      "url": "https://archive.org/download/nanookOfTheNorth1922/NanookOfTheNorth1922.mp4",
-      "duracion": "1:17:57"
+      "fuente": "DW Documental",
+      "canal": "UCQ1GpKa15ulyoQuxz7H4rng"
     },
     {
+      "desde": "12:00", "hasta": "18:00",
+      "titulo": "Cine de la tarde",
+      "genero": "PELÍCULAS",
+      "fuente": "Cinetel Multimedia",
+      "canal": "UCRAFplJ4UGiN86otx8BS7EA"
+    },
+    {
+      "desde": "18:00", "hasta": "00:00",
+      "titulo": "Cine de la noche",
+      "genero": "PELÍCULAS",
+      "fuente": "Cinetel Multimedia",
+      "canal": "UCRAFplJ4UGiN86otx8BS7EA"
+    },
+    {
+      "desde": "00:00", "hasta": "06:00",
+      "titulo": "Documentales de trasnocho",
+      "genero": "DOCUMENTAL",
+      "fuente": "DW Documental",
+      "canal": "UCQ1GpKa15ulyoQuxz7H4rng"
+    },
+
+    {
+      "_nota": "PENDIENTE: lista de YouTube con películas cristianas en español de canales oficiales.",
+      "activo": false,
+      "desde": "06:00", "hasta": "09:00",
+      "titulo": "Fe y familia",
       "genero": "CRISTIANA",
-      "titulo": "Rey de reyes (1927)",
-      "descripcion": "Épica de Cecil B. DeMille sobre los últimos días, pasión y resurrección de Jesús. Cine mudo.",
-      "tipo": "video",
-      "url": "https://archive.org/download/the-king-of-kings-1927/The%20King%20of%20Kings%201927.ia.mp4",
-      "duracion": "2:37:04"
+      "lista": ""
     },
     {
-      "genero": "COMEDIA",
-      "titulo": "El maquinista de La General (1926)",
-      "descripcion": "Buster Keaton en una persecución de trenes llena de gags. Cine mudo.",
-      "tipo": "video",
-      "url": "https://archive.org/download/The_General_Buster_Keaton/The_General.mp4",
-      "duracion": "1:18:43"
-    },
-    {
+      "_nota": "PENDIENTE: lista con películas de acción en español de un canal oficial.",
+      "activo": false,
+      "desde": "20:00", "hasta": "00:00",
+      "titulo": "Noche de acción",
       "genero": "ACCIÓN",
-      "titulo": "El malvado Zaroff (1932)",
-      "descripcion": "Un náufrago llega a una isla donde un cazador persigue humanos.",
-      "tipo": "video",
-      "url": "https://archive.org/download/TheMostDangerousGame/TheMostDangerousGame.mp4",
-      "duracion": "1:02:33"
+      "lista": ""
     },
     {
+      "_nota": "PENDIENTE: lista con comedias en español de un canal oficial.",
+      "activo": false,
+      "desde": "14:00", "hasta": "17:00",
+      "titulo": "Tarde de risas",
       "genero": "COMEDIA",
-      "titulo": "Charlot en el balneario / The Cure (1917)",
-      "descripcion": "Cortometraje de Charlie Chaplin. Cine mudo.",
-      "tipo": "video",
-      "url": "https://archive.org/download/CC_1917_04_16_TheCure/CC_1917_04_16_TheCure_512kb.mp4",
-      "duracion": "0:19:07"
-    },
-    {
-      "genero": "DOCUMENTAL",
-      "titulo": "Berlín, sinfonía de una gran ciudad (1927)",
-      "descripcion": "Un día en la vida de Berlín contado solo con imágenes y ritmo.",
-      "tipo": "video",
-      "url": "https://archive.org/download/BerlinSymphonyofaGreatCity/BERLIN_512kb.mp4",
-      "duracion": "1:01:52"
-    },
-    {
-      "genero": "CRISTIANA",
-      "titulo": "Del pesebre a la cruz (1912)",
-      "descripcion": "La vida de Jesús filmada en Egipto y Palestina, con versículos de la Biblia. Cine mudo.",
-      "tipo": "video",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/9/9a/From_the_Manger_to_the_Cross_(1912).webm",
-      "duracion": "1:10:35"
-    },
-    {
-      "genero": "ACCIÓN",
-      "titulo": "Sherlock Holmes y el arma secreta (1943)",
-      "descripcion": "Holmes y Watson protegen a un científico de los espías.",
-      "tipo": "video",
-      "url": "https://archive.org/download/secret_weapon/sherlock_holmes_and_the_secret_weapon.mp4",
-      "duracion": "1:07:51"
-    },
-    {
-      "genero": "COMEDIA",
-      "titulo": "Al servicio de las damas / My Man Godfrey (1936)",
-      "descripcion": "Comedia con William Powell y Carole Lombard.",
-      "tipo": "video",
-      "url": "https://archive.org/download/MyManGodfrey1936/MyManGodfrey1936.mp4",
-      "duracion": "1:34:47"
-    },
-    {
-      "genero": "DOCUMENTAL",
-      "titulo": "El hombre de la cámara (1929)",
-      "descripcion": "Documental experimental soviético sobre la vida urbana. Cine mudo.",
-      "tipo": "video",
-      "url": "https://archive.org/download/ChelovekskinoapparatomManWithAMovieCamera/Chelovek_s_kino-apparatom_512kb.mp4",
-      "duracion": "1:06:48"
+      "lista": ""
     }
   ]
 }

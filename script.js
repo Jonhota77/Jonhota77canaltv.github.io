@@ -123,6 +123,7 @@ async function loadSchedule() {
         const res = await fetch(CONFIG.tv247.archivo, { cache: "no-cache" });
         if (!res.ok) return null;
         const data = await res.json();
+        if (Array.isArray(data.franjas)) return parseFranjas(data);
         const items = (data.items || [])
             .filter(it => it && it.activo !== false)
             .map(it => ({
@@ -139,11 +140,116 @@ async function loadSchedule() {
         if (!items.length) return null;
         const inicio = Date.parse(data.inicio || "2026-01-01T00:00:00-05:00");
         const total  = items.reduce((s, it) => s + it.duracion, 0);
-        return { inicio: isNaN(inicio) ? 0 : inicio, total, items };
+        return { modo: "items", inicio: isNaN(inicio) ? 0 : inicio, total, items };
     } catch (e) {
         console.warn("[TV 24/7] No se pudo leer", CONFIG.tv247.archivo, e);
         return null;
     }
+}
+
+// ───────────────────────────────────────────
+//  MODO FRANJAS: parrilla por horas del día (como la TV real).
+//  Cada franja muestra un canal o una lista de reproducción de YouTube.
+//  No hace falta saber la duración de cada video.
+// ───────────────────────────────────────────
+const hhmmToMin = (t) => { const [h, m] = String(t || "0:0").split(":").map(Number); return ((h || 0) * 60 + (m || 0)) % 1440; };
+
+function ytListFrom(f) {
+    if (f.lista) return cleanId(f.lista);
+    const c = cleanId(f.canal);
+    // La lista "subidas" de un canal es su ID cambiando "UC" por "UU"
+    return c.startsWith("UC") ? "UU" + c.slice(2) : "";
+}
+
+function parseFranjas(data) {
+    const norm = (f) => f && ({
+        titulo: String(f.titulo || "Programación"),
+        genero: String(f.genero || ""),
+        fuente: String(f.fuente || ""),
+        desde:  hhmmToMin(f.desde),
+        hasta:  hhmmToMin(f.hasta),
+        list:   ytListFrom(f),
+    });
+    const porDefecto = norm(data.porDefecto);
+    const franjas = data.franjas
+        .filter(f => f && f.activo !== false)
+        .map(norm)
+        .filter(f => f.list || (porDefecto && porDefecto.list));
+    if (!franjas.length && !(porDefecto && porDefecto.list)) return null;
+    // Sin contenido por defecto válido, se usa la primera franja
+    const defecto = (porDefecto && porDefecto.list) ? porDefecto : { ...franjas[0], desde: 0, hasta: 0 };
+    return { modo: "franjas", zona: data.zonaHoraria || "America/Bogota", franjas, porDefecto: defecto };
+}
+
+// Minuto del día en la zona horaria del canal (Colombia por defecto)
+function minutoActual(zona) {
+    const parts = new Intl.DateTimeFormat("en-GB", { timeZone: zona, hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false })
+        .formatToParts(new Date());
+    const g = (t) => Number(parts.find(p => p.type === t)?.value || 0);
+    return (g("hour") % 24) * 60 + g("minute") + g("second") / 60;
+}
+
+const enFranja = (f, m) => f.desde <= f.hasta ? (m >= f.desde && m < f.hasta) : (m >= f.desde || m < f.hasta);
+const minHasta = (desde, hasta) => ((hasta - desde) + 1440) % 1440 || 1440;
+const fmtMin = (m) => { m = Math.round(m) % 1440; return `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`; };
+
+function franjaActual() {
+    const m = minutoActual(schedule.zona);
+    // Si dos franjas se cruzan, gana la que está más abajo en el archivo
+    const enHorario = [...schedule.franjas].reverse().find(x => enFranja(x, m));
+    const f = enHorario || schedule.porDefecto;
+    // Termina cuando acabe su horario o cuando empiece cualquier otra franja (lo que pase primero)
+    const inicios = schedule.franjas.filter(x => x !== f).map(x => minHasta(m, x.desde));
+    const fin = Math.min(enHorario ? minHasta(m, f.hasta) : 1440, ...inicios);
+    const usar = f.list ? f : schedule.porDefecto;   // franja sin lista → contenido por defecto
+    return { franja: f, usar, restanteMin: fin, minuto: m, esDefecto: !enHorario };
+}
+
+function renderGuideFranjas() {
+    const { franja, minuto, restanteMin, esDefecto } = franjaActual();
+    $("guide-now-title").textContent = (franja.genero ? franja.genero + " · " : "") + franja.titulo;
+    $("guide-now-time").textContent = esDefecto ? "" : `${fmtMin(franja.desde)} – ${fmtMin(franja.hasta)}`;
+    const total = esDefecto ? 0 : minHasta(franja.desde, franja.hasta);
+    $("guide-progress").style.width = total ? `${((total - restanteMin) / total) * 100}%` : "0%";
+
+    const list = $("guide-list");
+    list.replaceChildren();
+    // Próximas franjas ordenadas a partir de ahora
+    const prox = schedule.franjas
+        .filter(f => f !== franja)
+        .sort((a, b) => minHasta(minuto, a.desde) - minHasta(minuto, b.desde));
+    for (const f of prox.slice(0, 6)) {
+        const li = document.createElement("li");
+        const time = document.createElement("span");
+        time.className = "guide-time";
+        time.textContent = fmtMin(f.desde);
+        li.append(time);
+        if (f.genero) {
+            const tag = document.createElement("span");
+            tag.className = "guide-genre";
+            tag.textContent = f.genero;
+            li.append(tag);
+        }
+        const title = document.createElement("span");
+        title.className = "guide-title";
+        title.textContent = f.titulo + (f.fuente ? ` (${f.fuente})` : "");
+        li.append(title);
+        list.appendChild(li);
+    }
+}
+
+function playFranjas() {
+    const { franja, usar, restanteMin } = franjaActual();
+    $("now-title").textContent = (franja.genero ? franja.genero + " · " : "") + franja.titulo;
+    $("now-playing").hidden = false;
+    const p = new URLSearchParams({
+        list: usar.list, autoplay: "1", loop: "1", rel: "0",
+        modestbranding: "1", playsinline: "1", mute: CONFIG.youtube.mute ? "1" : "0",
+    });
+    setIframe(`https://www.youtube.com/embed/videoseries?${p}`);
+    renderGuide();
+    // Al terminar la franja, cambia sola a la siguiente
+    tvTimer = setTimeout(() => { if (currentPlatform === "tv247") playTv247(); }, Math.ceil(restanteMin * 60 + 2) * 1000);
 }
 
 // ¿Qué está sonando ahora y en qué segundo?
@@ -160,6 +266,7 @@ function whatsOn(now = Date.now()) {
 
 function renderGuide() {
     if (!schedule) return;
+    if (schedule.modo === "franjas") return renderGuideFranjas();
     const cur = whatsOn();
     $("guide-now-title").textContent = (cur.item.genero ? cur.item.genero + " · " : "") + cur.item.titulo;
     const startAt = new Date(Date.now() - cur.offset * 1000);
@@ -196,6 +303,7 @@ function renderGuide() {
 
 function playTv247() {
     clearTimeout(tvTimer);
+    if (schedule.modo === "franjas") return playFranjas();
     const cur = whatsOn();
     $("now-title").textContent = cur.item.titulo;
     $("now-playing").hidden = false;
