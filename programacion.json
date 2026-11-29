@@ -1,0 +1,28 @@
+{
+  "_ayuda": "Parrilla del canal TV 24/7. Agrega tus programas en 'items' (copia el formato de '_ejemplo'). Mientras 'items' esté vacío, el botón TV 24/7 no aparece. 'duracion' es la duración EXACTA del video (H:MM:SS). 'inicio' es la fecha desde la que se cuenta la parrilla; todos los espectadores ven lo mismo a la misma hora.",
+  "inicio": "2026-11-29T00:00:00-05:00",
+  "items": [],
+  "_ejemplo": [
+    {
+      "titulo": "Película de dominio público (archivo MP4)",
+      "descripcion": "Ej.: un clásico descargado o enlazado desde archive.org",
+      "tipo": "video",
+      "url": "https://archive.org/download/IDENTIFICADOR/ARCHIVO.mp4",
+      "duracion": "1:28:00"
+    },
+    {
+      "titulo": "Programa propio subido a YouTube",
+      "descripcion": "Un video de tu canal (debe permitir 'insertar')",
+      "tipo": "youtube",
+      "id": "ID_DEL_VIDEO",
+      "duracion": "0:24:30"
+    },
+    {
+      "titulo": "Bloque desactivado temporalmente",
+      "tipo": "youtube",
+      "id": "OTRO_ID",
+      "duracion": "0:10:00",
+      "activo": false
+    }
+  ]
+}

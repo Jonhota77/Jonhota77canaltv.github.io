@@ -8,10 +8,11 @@ INSTALACIÓN (una sola vez):
  
 CONFIGURACIÓN:
     1. Crea tu bot en Telegram hablando con @BotFather → /newbot
-    2. Copia el token que te da y pégalo en TELEGRAM_BOT_TOKEN
+    2. Copia el token y guárdalo en la variable de entorno TELEGRAM_BOT_TOKEN
+       (NO lo pegues en este archivo: el repositorio es público)
     3. Escríbele un mensaje a tu bot, luego abre en el navegador:
        https://api.telegram.org/bot<TU_TOKEN>/getUpdates
-       Copia el "chat":{"id": XXXXXXXX} y pégalo en TELEGRAM_CHAT_ID
+       Copia el "chat":{"id": XXXXXXXX} en la variable TELEGRAM_CHAT_ID
     4. Ajusta los umbrales de alerta según tu audiencia
  
 EJECUCIÓN:
@@ -25,6 +26,7 @@ CON NGROK (otra terminal):
 import asyncio
 import json
 import logging
+import os
 from datetime import datetime
  
 import httpx
@@ -34,9 +36,13 @@ from fastapi.middleware.cors import CORSMiddleware
 # ══════════════════════════════════════
 #  CONFIGURACIÓN — EDITA AQUÍ
 # ══════════════════════════════════════
-TELEGRAM_BOT_TOKEN = "8332034686:AAEtCtmyvzDEkmnYjAtq6>"          # Ej: 7412345678:AAFxxx...
-TELEGRAM_CHAT_ID   = "842971562"        # Ej: 123456789
- 
+# 🔒 SEGURIDAD: el token NUNCA va escrito aquí (este repositorio es PÚBLICO).
+#    Se lee de variables de entorno. Antes de ejecutar:
+#      Linux/Mac:   export TELEGRAM_BOT_TOKEN="123:ABC..."  TELEGRAM_CHAT_ID="123456"
+#      Windows:     set TELEGRAM_BOT_TOKEN=123:ABC...  &  set TELEGRAM_CHAT_ID=123456
+TELEGRAM_BOT_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "")
+TELEGRAM_CHAT_ID   = os.environ.get("TELEGRAM_CHAT_ID", "")
+
 # Umbrales de alerta: te avisa cuando superas o bajas de estos números
 ALERTAS = [1, 3, 5, 10, 20, 100, 500]
  
@@ -73,8 +79,8 @@ session_start = datetime.now()
 # ═══════════════════════════════════════
 async def send_telegram(mensaje: str):
     """Envía un mensaje a tu chat de Telegram."""
-    if TELEGRAM_BOT_TOKEN == "PEGA_AQUÍ_TU_TOKEN":
-        log.warning("⚠️  Bot de Telegram no configurado — edita server.py")
+    if not TELEGRAM_BOT_TOKEN or not TELEGRAM_CHAT_ID:
+        log.warning("⚠️  Bot de Telegram no configurado — define TELEGRAM_BOT_TOKEN y TELEGRAM_CHAT_ID")
         return
     try:
         url = f"https://api.telegram.org/bot{TELEGRAM_BOT_TOKEN}/sendMessage"
