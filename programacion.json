@@ -72,35 +72,95 @@
       "canal": "UCdPg1NZOb7vi2mDYH09z6PQ"
     }
   ],
-  "_directos": "Canales oficiales que transmiten EN VIVO las 24 horas (se muestra su directo actual). Probados: permiten verse dentro de la página y no están bloqueados en Colombia.",
+  "_directos": "Canales oficiales que transmiten EN VIVO las 24 horas. Con 'canal' (UC...) se muestra su directo actual; con 'video' se muestra una transmisión fija (si el dueño la reinicia, hay que poner el nuevo ID). Todos probados dentro de la página y sin bloqueo en Colombia.",
   "directos": [
     {
       "id": "rcn",
       "nombre": "Noticias RCN",
       "descripcion": "Noticias de Colombia y el mundo.",
       "color": "#24408E",
-      "canal": "UCnr6pbeXJmkNQJ9PSYle7QQ"
+      "canal": "UCnr6pbeXJmkNQJ9PSYle7QQ",
+      "categoria": "Noticias"
     },
     {
       "id": "france24",
       "nombre": "France 24 Español",
       "descripcion": "Información internacional las 24 horas.",
       "color": "#0F6FA8",
-      "canal": "UCUdOoVWuWmgo1wByzcsyKDQ"
+      "canal": "UCUdOoVWuWmgo1wByzcsyKDQ",
+      "categoria": "Noticias"
     },
     {
       "id": "dw",
       "nombre": "DW Español",
       "descripcion": "Noticias y reportajes de Alemania para el mundo.",
       "color": "#0B3D63",
-      "canal": "UCT4Jg8h03dD0iN3Pb5L0PMA"
+      "canal": "UCT4Jg8h03dD0iN3Pb5L0PMA",
+      "categoria": "Noticias"
     },
     {
       "id": "euronews",
       "nombre": "euronews en español",
       "descripcion": "Actualidad de Europa y el mundo.",
       "color": "#2A2E6E",
-      "canal": "UCyoGb3SMlTlB8CLGVH4c8Rw"
+      "canal": "UCyoGb3SMlTlB8CLGVH4c8Rw",
+      "categoria": "Noticias"
+    },
+    {
+      "id": "pocoyo",
+      "categoria": "Infantil",
+      "nombre": "Pocoyó en vivo",
+      "descripcion": "Episodios de Pocoyó en español latino, sin parar.",
+      "color": "#1B7FA3",
+      "canal": "UCsgF-BQ-ZotYbLA6QeJuRVw"
+    },
+    {
+      "id": "nasa",
+      "categoria": "Espacio",
+      "nombre": "NASA: la Tierra en vivo",
+      "descripcion": "La Tierra vista desde la Estación Espacial Internacional.",
+      "color": "#0B3D91",
+      "video": "ROboUHfPUrU"
+    },
+    {
+      "id": "africam",
+      "categoria": "Naturaleza",
+      "nombre": "Safari en África",
+      "descripcion": "Leones, elefantes y más, en cámaras en vivo de reservas africanas.",
+      "color": "#6B5A1E",
+      "video": "qpukdDslCjk"
+    },
+    {
+      "id": "arrecife",
+      "categoria": "Naturaleza",
+      "nombre": "Arrecife tropical",
+      "descripcion": "Cámara submarina en vivo de un arrecife de coral.",
+      "color": "#0E6E7A",
+      "video": "DHUnz4dyb54"
+    },
+    {
+      "id": "quieromusica",
+      "categoria": "Música",
+      "nombre": "Quiero Música TV",
+      "descripcion": "Videoclips de música en español las 24 horas.",
+      "color": "#7A2C8F",
+      "canal": "UC_-fqnv3Rp8k9VJ06_aDIHg"
+    },
+    {
+      "id": "lofi",
+      "categoria": "Música",
+      "nombre": "Lofi Girl",
+      "descripcion": "Música instrumental tranquila para estudiar o descansar.",
+      "color": "#4B4F8F",
+      "video": "rFZHOHl-L8A"
+    },
+    {
+      "id": "montero",
+      "categoria": "Fe",
+      "nombre": "Danilo y Gloriana Montero",
+      "descripcion": "Oración, prédicas y música cristiana en vivo.",
+      "color": "#5E4592",
+      "video": "6ar36EeFidI"
     }
   ],
   "porDefecto": {
