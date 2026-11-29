@@ -24,7 +24,8 @@ const CONFIG = {
         modo: "video",
 
         // Parte después de ?v=  →  youtube.com/watch?v=ABC123  →  "ABC123"
-        videoId: "kMNm9L0TM1w",
+        // (Vacío = el botón YouTube se oculta. El video anterior "kMNm9L0TM1w" está PRIVADO.)
+        videoId: "",
         // Parte después de list= →  youtube.com/playlist?list=PLxxxx  →  "PLxxxx"
         playlistId: "",
         // ID del canal (empieza por UC...). Lo ves en YouTube Studio → Configuración → Canal → Configuración avanzada
@@ -385,14 +386,17 @@ function setIframe(url) {
 }
 
 function isAvailable(platform) {
-    if (platform === "youtube") return true;
+    if (platform === "youtube") {
+        const yt = CONFIG.youtube;
+        return !!(cleanId(yt.videoId) || (yt.modo === "playlist" && cleanId(yt.playlistId)) || (yt.modo === "live" && cleanId(yt.channelId)));
+    }
     if (platform === "twitch")  return !!cleanId(CONFIG.twitch.channel);
     if (platform === "tv247")   return !!schedule;
     return false;
 }
 
 function loadPlatform(platform, animate = false) {
-    if (!isAvailable(platform)) platform = schedule ? "tv247" : "youtube";
+    if (!isAvailable(platform)) platform = schedule ? "tv247" : (isAvailable("twitch") ? "twitch" : "youtube");
     currentPlatform = platform;
     try { localStorage.setItem("rd_platform", platform); } catch { /* modo privado */ }
 
@@ -627,7 +631,8 @@ function connect() {
     initShare();
 
     // Señal Twitch solo si hay canal configurado
-    document.querySelector('[data-platform="twitch"]').hidden = !isAvailable("twitch");
+    document.querySelector('[data-platform="twitch"]').hidden  = !isAvailable("twitch");
+    document.querySelector('[data-platform="youtube"]').hidden = !isAvailable("youtube");
 
     // Contador de audiencia solo si hay servidor configurado
     if (CONFIG.wsUrl) {
