@@ -168,44 +168,6 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .off-air svg { width: 56px; color: #7FA8E6; }
 .tv-error { color: #fff; font-weight: 700; }
 
-/* Logo del canal en pantalla (esquina) */
-.channel-bug {
-    position: absolute; top: 12px; right: 12px; z-index: 3;
-    display: flex; align-items: stretch;
-    font-family: var(--f-display); font-stretch: 112%;
-    font-size: .74rem; font-weight: 700;
-    border-radius: 4px; overflow: hidden;
-    pointer-events: none;
-    box-shadow: 0 1px 3px rgba(0,0,0,.35);
-}
-.bug-live { background: var(--live); color: #fff; padding: .28rem .5rem; letter-spacing: .04em; }
-#watermark-text { background: rgba(255,255,255,.94); color: var(--navy); padding: .28rem .55rem; }
-
-/* Rótulo inferior "Ahora" (lower third) */
-.now-playing {
-    position: absolute; left: 0; bottom: 14%; z-index: 3;
-    display: flex; align-items: stretch; max-width: min(78%, 560px);
-    pointer-events: none;
-    animation: lowerThird 9s ease forwards;
-}
-.now-tag {
-    background: var(--gold); color: var(--navy);
-    font-family: var(--f-display); font-weight: 800; font-stretch: 112%;
-    font-size: .8rem; padding: .45rem .7rem;
-}
-.now-title {
-    background: rgba(255,255,255,.96); color: var(--navy);
-    font-family: var(--f-display); font-weight: 700; font-stretch: 105%;
-    font-size: .95rem; padding: .45rem .9rem;
-    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-}
-@keyframes lowerThird {
-    0%   { transform: translateX(-100%); opacity: 0; }
-    6%   { transform: translateX(0);     opacity: 1; }
-    88%  { transform: translateX(0);     opacity: 1; }
-    100% { transform: translateX(-100%); opacity: 0; }
-}
-
 .switching-overlay {
     position: absolute; inset: 0; z-index: 5;
     display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .8rem;
@@ -462,9 +424,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
     .video-shell { border-radius: 0; }
     .onair { display: flex; padding-inline: var(--gap); }
     .onair-next { margin-top: 1rem; padding-top: .9rem; border-top: 1px solid rgba(255,255,255,.14); }
-    .channel-bug { top: 8px; right: 8px; font-size: .66rem; }
-    .now-playing { bottom: 10%; }
-    .now-title { font-size: .82rem; }
+    .player-bar { padding-inline: var(--gap); }
+    .ad-ticker { margin-inline: var(--gap); }
 
     .timeline { padding-top: 0; }
     .tl-scale, .tl-bar { display: none; }
@@ -503,8 +464,99 @@ button { font: inherit; color: inherit; cursor: pointer; }
 @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
-    .now-playing { animation: none; }
+    .ad-enter { animation: none; }
 }
 
 /* Sección sin fondo pero separada por una línea */
 .section-line { border-top: 1px solid var(--line); }
+
+/* ══════════ RÓTULO DEBAJO DEL VIDEO ══════════
+   Nada va encima del reproductor de YouTube (sus políticas no lo permiten) */
+.player-bar {
+    display: flex; align-items: center; gap: .6rem; flex-wrap: wrap;
+    margin-top: .6rem; min-height: 28px;
+    font-family: var(--f-display); font-stretch: 108%;
+}
+.bug-live { background: var(--live); color: #fff; font-size: .72rem; font-weight: 800; letter-spacing: .04em; padding: .22rem .5rem; border-radius: 3px; }
+.bug-name { color: #fff; font-weight: 700; font-size: var(--t-sm); }
+.now-playing { display: inline-flex; align-items: center; gap: .45rem; min-width: 0; color: #C9D6EC; font-size: var(--t-sm); }
+.now-tag { background: var(--gold); color: var(--navy); font-weight: 800; font-size: .72rem; padding: .18rem .45rem; border-radius: 3px; }
+.now-title { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 42ch; }
+
+/* ══════════ CINTA DE ANUNCIOS ══════════ */
+.ad-ticker {
+    display: flex; align-items: stretch;
+    margin-top: .75rem;
+    background: #fff; color: var(--ink);
+    border-radius: var(--r-sm); overflow: hidden;
+    min-height: 56px;
+}
+.ad-label {
+    display: flex; align-items: center;
+    writing-mode: vertical-rl; transform: rotate(180deg);
+    font-size: .62rem; font-weight: 700; letter-spacing: .08em; color: var(--ink-soft);
+    background: var(--paper-2); padding: .4rem .25rem; border-left: 1px solid var(--line);
+}
+.ad-slot { flex: 1; min-width: 0; }
+.ad-item {
+    display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: .3rem 1rem;
+    height: 100%; padding: .6rem .9rem;
+    border-left: 5px solid var(--ad-color, var(--navy));
+}
+.ad-item .ad-brand { font-family: var(--f-display); font-weight: 800; font-stretch: 110%; color: var(--ad-color, var(--navy)); white-space: nowrap; }
+.ad-item .ad-msg { font-size: var(--t-sm); line-height: 1.35; }
+.ad-actions { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; }
+.ad-wa {
+    background: #1E9E5A; color: #fff; text-decoration: none; font-weight: 700; font-size: var(--t-xs);
+    padding: .45rem .75rem; border-radius: var(--r-sm); white-space: nowrap;
+}
+.ad-wa:hover { background: #17854B; }
+.ad-tel { color: var(--navy); font-weight: 700; font-size: var(--t-sm); font-variant-numeric: tabular-nums; white-space: nowrap; text-decoration: none; }
+.ad-tel:hover { text-decoration: underline; }
+.ad-enter { animation: adIn .45s ease; }
+@keyframes adIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+/* ══════════ PATROCINADOR DE FRANJA (panel lateral) ══════════ */
+.onair-sponsor {
+    display: grid; gap: .1rem; margin-top: 1.1rem; text-decoration: none;
+    background: #fff; color: var(--ink);
+    border-left: 5px solid var(--ad-color, var(--gold));
+    padding: .75rem .9rem; border-radius: 0 var(--r-sm) var(--r-sm) 0;
+}
+.onair-sponsor .sponsor-label { font-size: var(--t-xs); color: var(--ink-soft); }
+.onair-sponsor strong { font-family: var(--f-display); font-stretch: 110%; color: var(--ad-color, var(--navy)); }
+.onair-sponsor .sponsor-msg { font-size: var(--t-sm); line-height: 1.35; }
+.onair-sponsor:hover strong { text-decoration: underline; }
+
+/* ══════════ SERVICIOS QUE TE RECOMENDAMOS ══════════ */
+.services { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; }
+.service {
+    display: flex; flex-direction: column; gap: .35rem;
+    background: var(--paper); border: 1px solid var(--line); border-top: 5px solid var(--ad-color, var(--navy));
+    border-radius: 0 0 var(--r-md) var(--r-md); padding: 1rem 1.1rem 1.1rem;
+}
+.service .ad-brand { font-family: var(--f-display); font-weight: 800; font-stretch: 112%; font-size: var(--t-lg); color: var(--ad-color, var(--navy)); line-height: 1.15; }
+.service .ad-msg { font-weight: 700; line-height: 1.4; }
+.service-detail { font-size: var(--t-sm); color: var(--ink-soft); }
+.service .ad-actions { margin-top: auto; padding-top: .6rem; }
+
+.advertise {
+    display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; flex-wrap: wrap;
+    margin-top: 2rem; padding: 1.25rem 1.4rem;
+    background: var(--sky); border-radius: var(--r-md);
+}
+.advertise h3 { font-family: var(--f-display); font-weight: 800; font-stretch: 112%; font-size: var(--t-lg); color: var(--navy); }
+.advertise p { margin-top: .3rem; color: var(--ink); max-width: 60ch; font-size: var(--t-sm); }
+.btn-advertise {
+    background: var(--navy); color: #fff; text-decoration: none; white-space: nowrap;
+    font-family: var(--f-display); font-weight: 800; font-stretch: 110%;
+    padding: .7rem 1.2rem; border-radius: var(--r-sm);
+}
+.btn-advertise:hover { background: var(--navy-2); }
+
+@media (max-width: 760px) {
+    .ad-ticker { flex-direction: column; }
+    .ad-item { grid-template-columns: minmax(0, 1fr); gap: .25rem; padding: .7rem .8rem; }
+    .ad-label { writing-mode: horizontal-tb; transform: none; border-left: 0; border-bottom: 1px solid var(--line); padding: .2rem .8rem; }
+    .now-title { max-width: 26ch; }
+}

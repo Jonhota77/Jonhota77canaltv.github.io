@@ -231,6 +231,7 @@ function franjaActual() {
 function renderGuideFranjas() {
     const { franja, minuto, restanteMin, esDefecto } = franjaActual();
     $("guide-now-title").textContent = franja.titulo;
+    showSponsor(franja.titulo);
     const total = esDefecto ? 0 : minHasta(franja.desde, franja.hasta);
     $("guide-now-time").textContent = esDefecto
         ? (franja.fuente ? `Con ${franja.fuente}` : "")
@@ -626,6 +627,7 @@ function renderTimeline() {
 
 // Panel "En vivo ahora" para canales que no son la parrilla
 function renderOnAirChannel(ch) {
+    showSponsor(null);
     $("guide-now-title").textContent = ch.descripcion || ch.nombre;
     $("guide-now-time").textContent = ch.fuente ? `Con ${ch.fuente}` : "";
     $("guide-progress").style.width = "0%";
@@ -680,8 +682,155 @@ function loadPlatform(platform, animate = false) {
             $("now-title").textContent = ch.nombre;
             $("now-playing").hidden = false;
         }
-        setTimeout(() => switchOverlay.classList.remove("show"), 550);
+        switchOverlay.classList.remove("show");
     }, animate ? 480 : 0);
+}
+
+
+// ═══════════════════════════════════════════
+//  PUBLICIDAD (publicidad.json)
+//  Todo va FUERA del reproductor de YouTube: cinta debajo del video,
+//  patrocinador en el panel lateral y sección de servicios.
+// ═══════════════════════════════════════════
+let ads = null;
+let adIndex = 0;
+let adTimer = null;
+
+const fmtPhone = (n) => String(n).replace(/\D/g, "").replace(/^57(?=\d{10}$)/, "").replace(/^(\d{3})(\d{3})(\d{4})$/, "$1 $2 $3");
+const waLink = (num, text) => `https://wa.me/${String(num).replace(/\D/g, "")}${text ? "?text=" + encodeURIComponent(text) : ""}`;
+
+async function loadAds() {
+    try {
+        const res = await fetch("publicidad.json", { cache: "no-cache" });
+        if (!res.ok) return null;
+        const data = await res.json();
+        const list = (data.anuncios || [])
+            .filter(a => a && a.activo !== false && a.marca && a.mensaje)
+            .map(a => ({
+                id: cleanId(a.id),
+                marca: String(a.marca), mensaje: String(a.mensaje), detalle: String(a.detalle || ""),
+                telefonos: (Array.isArray(a.telefonos) ? a.telefonos : []).map(String).filter(t => /\d{7,}/.test(t)),
+                whatsapp: String(a.whatsapp || "").replace(/\D/g, ""),
+                textoWhatsapp: String(a.textoWhatsapp || ""),
+                color: /^#[0-9a-f]{3,8}$/i.test(a.color || "") ? a.color : "var(--navy)",
+            }));
+        if (!list.length) return null;
+        return {
+            list,
+            seconds: Math.min(Math.max(Number(data.segundosPorAnuncio) || 9, 4), 60),
+            patrocinios: data.patrocinios || {},
+            whatsappAnunciantes: String(data.whatsappAnunciantes || "").replace(/\D/g, ""),
+        };
+    } catch (e) {
+        console.warn("[Publicidad] No se pudo leer publicidad.json", e);
+        return null;
+    }
+}
+
+function adNode(ad, compact) {
+    const wrap = document.createElement(compact ? "div" : "article");
+    wrap.className = compact ? "ad-item" : "service";
+    wrap.style.setProperty("--ad-color", ad.color);
+    if (!compact) wrap.setAttribute("role", "listitem");
+
+    const brand = document.createElement(compact ? "strong" : "h3");
+    brand.className = "ad-brand";
+    brand.textContent = ad.marca;
+    const msg = document.createElement("p");
+    msg.className = "ad-msg";
+    msg.textContent = ad.mensaje;
+    wrap.append(brand, msg);
+
+    if (!compact && ad.detalle) {
+        const det = document.createElement("p");
+        det.className = "service-detail";
+        det.textContent = ad.detalle;
+        wrap.append(det);
+    }
+
+    const actions = document.createElement("div");
+    actions.className = "ad-actions";
+    if (ad.whatsapp) {
+        const wa = document.createElement("a");
+        wa.className = "ad-wa";
+        wa.href = waLink(ad.whatsapp, ad.textoWhatsapp);
+        wa.target = "_blank";
+        wa.rel = "noopener noreferrer";
+        wa.textContent = "WhatsApp";
+        actions.append(wa);
+    }
+    ad.telefonos.forEach((t, i) => {
+        if (compact && i > 0) return;           // en la cinta solo cabe un número
+        const tel = document.createElement("a");
+        tel.className = "ad-tel";
+        tel.href = "tel:+57" + String(t).replace(/\D/g, "").replace(/^57/, "");
+        tel.textContent = (i === 0 && !compact ? "Llamar al " : compact ? "" : "o al ") + fmtPhone(t);
+        actions.append(tel);
+    });
+    wrap.append(actions);
+    return wrap;
+}
+
+function showAd(i) {
+    const slot = $("ad-slot");
+    if (!ads || !slot) return;
+    adIndex = (i + ads.list.length) % ads.list.length;
+    const node = adNode(ads.list[adIndex], true);
+    node.classList.add("ad-enter");
+    slot.replaceChildren(node);
+}
+
+function startAdTicker() {
+    clearInterval(adTimer);
+    if (!ads || ads.list.length < 2) return;
+    adTimer = setInterval(() => showAd(adIndex + 1), ads.seconds * 1000);
+}
+
+function renderServices() {
+    const grid = $("services-grid");
+    if (!grid || !ads) return;
+    // Un anuncio por marca+mensaje; se muestran todos
+    grid.replaceChildren(...ads.list.map(a => adNode(a, false)));
+    $("servicios").hidden = false;
+    if (ads.whatsappAnunciantes) {
+        $("btn-advertise").href = waLink(ads.whatsappAnunciantes, "Hola, quiero anunciar mi negocio en Retrofuturo Digital.");
+    }
+}
+
+// "Presentado por …" para la franja que está al aire
+function showSponsor(tituloFranja) {
+    const box = $("onair-sponsor");
+    if (!box) return;
+    const ad = ads && tituloFranja ? ads.list.find(a => a.id === cleanId(ads.patrocinios[tituloFranja])) : null;
+    if (!ad) { box.hidden = true; return; }
+    box.replaceChildren();
+    const small = document.createElement("span");
+    small.className = "sponsor-label";
+    small.textContent = "Presentado por";
+    const name = document.createElement("strong");
+    name.textContent = ad.marca;
+    const msg = document.createElement("span");
+    msg.className = "sponsor-msg";
+    msg.textContent = ad.mensaje;
+    box.append(small, name, msg);
+    box.href = ad.whatsapp ? waLink(ad.whatsapp, ad.textoWhatsapp) : "#servicios";
+    box.style.setProperty("--ad-color", ad.color);
+    box.hidden = false;
+}
+
+async function initAds() {
+    ads = await loadAds();
+    if (!ads) return;
+    $("ad-ticker").hidden = false;
+    showAd(0);
+    startAdTicker();
+    // Pausar la rotación mientras la persona lee o toca un anuncio
+    const t = $("ad-ticker");
+    t.addEventListener("mouseenter", () => clearInterval(adTimer));
+    t.addEventListener("mouseleave", startAdTicker);
+    t.addEventListener("focusin", () => clearInterval(adTimer));
+    t.addEventListener("focusout", startAdTicker);
+    renderServices();
 }
 
 
@@ -885,6 +1034,9 @@ function connect() {
             }
         });
     }
+
+    // Publicidad (no bloquea si falla)
+    await initAds();
 
     // Programación y canales
     schedule = await loadSchedule();
