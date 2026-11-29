@@ -436,7 +436,7 @@ function buildChannels() {
     if (live?.transmitiendo) list.push(live);   // en directo: primero en la lista
     if (schedule) list.push({
         id: "tv247", marca: "24/7", nombre: "Retrofuturo 24/7",
-        descripcion: "La parrilla del canal: documentales, programas infantiles, fe y familia, y cine en la noche.",
+        descripcion: "La parrilla del canal: documentales, programas infantiles, fe y familia, comedia y acción.",
         color: "var(--ch-247)",
     });
     for (const c of (programacion?.canales || [])) {
@@ -548,6 +548,8 @@ function renderTimeline() {
     const colorDe = (g) => /docu/i.test(g) ? "var(--ch-doc)"
         : /crist|fe\b/i.test(g) ? "var(--ch-fe)"
         : /infan|niñ/i.test(g) ? "var(--ch-kids)"
+        : /acci/i.test(g) ? "var(--ch-accion)"
+        : /comed/i.test(g) ? "var(--ch-comedia)"
         : /pel|cine/i.test(g) ? "var(--ch-cine)" : "var(--ch-247)";
     const m = minutoActual(schedule.zona);
     const { franja: actual } = franjaActual();
