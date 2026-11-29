@@ -380,3 +380,84 @@ body { font-family: var(--font-body); background: var(--clr-bg); color: var(--cl
 }
 .tab-panel::-webkit-scrollbar { width: 3px; }
 .tab-panel::-webkit-scrollbar-thumb { background: var(--clr-border); border-radius: 2px; }
+
+/* ══════════════════════════════════════
+   v6 — Mejoras: TV 24/7, Programación, Compartir
+   ══════════════════════════════════════ */
+:root { --clr-tv: #f0c620; }
+
+/* El atributo hidden debe ganar a display:flex de los botones */
+[hidden] { display: none !important; }
+
+/* Accesibilidad: foco visible al navegar con teclado */
+.platform-btn:focus-visible, .tab-btn:focus-visible, .share-btn:focus-visible, .donate-card:focus-visible {
+    outline: 2px solid var(--clr-primary); outline-offset: 2px;
+}
+
+/* Botón TV 24/7 */
+.platform-btn[data-platform="tv247"] .platform-icon { color: var(--clr-tv); }
+.platform-btn.active[data-platform="tv247"] { color:#fff; border-color:var(--clr-tv); background:rgba(240,198,32,0.1); box-shadow:0 0 10px rgba(240,198,32,0.2); }
+.platform-btn.active[data-platform="tv247"]::after { background: var(--clr-tv); box-shadow: 0 0 5px var(--clr-tv); }
+.video-shell.tv247 .corner { border-color: var(--clr-tv); }
+.video-shell.tv247 .platform-watermark { color: var(--clr-tv); border: 1px solid rgba(240,198,32,0.25); }
+.video-inner video { position: absolute; inset: 0; width: 100%; height: 100%; background: #000; object-fit: contain; }
+
+/* Rótulo "AHORA" sobre el video */
+.now-playing {
+    position: absolute; left: 9px; bottom: 9px; z-index: 3; max-width: 70%;
+    display: flex; align-items: center; gap: 0.4rem;
+    background: rgba(4,5,15,0.78); backdrop-filter: blur(4px);
+    border: 1px solid rgba(240,198,32,0.25); border-radius: 2px;
+    padding: 0.2rem 0.5rem; pointer-events: none;
+    animation: fadeOut 1s ease 8s forwards;
+}
+.now-tag   { font-family: var(--font-mono); font-size: 0.55rem; letter-spacing: 0.12em; color: var(--clr-secondary); }
+.now-title { font-family: var(--font-body); font-size: 0.72rem; font-weight: 600; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@keyframes fadeOut { to { opacity: 0; } }
+
+/* Pestaña Programación */
+.guide-now { background: rgba(240,198,32,0.05); border: 1px solid rgba(240,198,32,0.18); border-radius: 3px; padding: 0.4rem 0.6rem; margin-bottom: 0.45rem; }
+.guide-now-head { display: flex; align-items: baseline; gap: 0.5rem; min-width: 0; }
+.guide-badge { font-family: var(--font-mono); font-size: 0.55rem; letter-spacing: 0.1em; color: var(--clr-secondary); flex-shrink: 0; }
+.guide-now-title { font-family: var(--font-display); font-size: 0.72rem; font-weight: 700; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex: 1; min-width: 0; }
+.guide-now-time { font-family: var(--font-mono); font-size: 0.6rem; color: var(--clr-tv); flex-shrink: 0; }
+.guide-now .stat-fill { background: var(--clr-tv); box-shadow: 0 0 5px var(--clr-tv); }
+.guide-list { list-style: none; display: grid; gap: 0.2rem; }
+.guide-list li { display: flex; gap: 0.6rem; align-items: baseline; font-size: 0.7rem; padding: 0.15rem 0; border-bottom: 1px dashed rgba(26,42,74,0.7); }
+.guide-time  { font-family: var(--font-mono); font-size: 0.62rem; color: var(--clr-primary); flex-shrink: 0; min-width: 3.6em; }
+.guide-title { color: var(--clr-text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* Pestaña Compartir */
+.share-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.45rem; margin-bottom: 0.45rem; }
+.share-btn {
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-mono); font-size: 0.64rem; letter-spacing: 0.06em; text-transform: uppercase;
+    padding: 0.5rem 0.4rem; border-radius: 3px; border: 1px solid var(--clr-border);
+    background: rgba(255,255,255,0.03); color: var(--clr-text); text-decoration: none; cursor: pointer;
+    transition: 0.2s ease; white-space: nowrap;
+}
+.share-btn:hover { transform: translateY(-1px); color: #fff; }
+.sh-whatsapp { border-color: rgba(37,211,102,0.4); background: rgba(37,211,102,0.08); }
+.sh-whatsapp:hover { background: #25D366; color: #000; }
+.sh-facebook { border-color: rgba(24,119,242,0.4); background: rgba(24,119,242,0.08); }
+.sh-facebook:hover { background: #1877F2; }
+.sh-x        { border-color: rgba(255,255,255,0.25); }
+.sh-x:hover  { background: #000; border-color: #fff; }
+.sh-telegram { border-color: rgba(38,165,228,0.4); background: rgba(38,165,228,0.08); }
+.sh-telegram:hover { background: #26A5E4; }
+.sh-copy, .sh-native { border-color: rgba(0,240,255,0.3); background: rgba(0,240,255,0.05); color: var(--clr-primary); }
+.sh-copy.copied { color: var(--clr-green); border-color: var(--clr-green); }
+
+@media (max-width: 480px) {
+    .share-grid { grid-template-columns: repeat(2, 1fr); gap: 0.35rem; }
+    .platform-btn { padding: 0.28rem 0.5rem; }
+}
+
+/* Video siempre en proporción 16:9 (en celular ya no queda alto y estirado) */
+.video-shell { height: auto; aspect-ratio: 16 / 9; max-height: 100%; }
+
+/* Género en la guía y mensaje de error de señal */
+.guide-genre { font-family: var(--font-mono); font-size: 0.5rem; letter-spacing: 0.08em; color: var(--clr-tv); border: 1px solid rgba(240,198,32,0.3); border-radius: 2px; padding: 0 0.3rem; flex-shrink: 0; }
+.tv-error { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center; padding: 1rem;
+    font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.08em; color: var(--clr-tv); text-transform: uppercase;
+    background: repeating-linear-gradient(45deg, #04050f 0 10px, #080d1e 10px 20px); }

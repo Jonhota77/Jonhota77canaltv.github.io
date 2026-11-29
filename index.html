@@ -3,13 +3,38 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <meta name="description" content="Retrofuturo Digital - Canal de televisión online. Por Jonh Jota Soluciones.">
+    <meta name="description" content="Retrofuturo Digital - Canal de televisión online desde Colombia para el mundo. Programación 24/7, en vivo y gratis. Por Jonh Jota Soluciones.">
     <meta name="author" content="Jonh Jota Soluciones">
     <meta name="theme-color" content="#04050f">
     <title>Retrofuturo Digital | TV Online</title>
+
+    <!-- ══ VISTA PREVIA AL COMPARTIR (WhatsApp, Facebook, X, Telegram) ══
+         Si cambias la dirección del sitio, actualiza SITE_URL en estas 3 líneas:
+         og:url, og:image y twitter:image -->
+    <link rel="canonical" href="https://jonhota77.github.io/Jonhota77canaltv.github.io/">
+    <meta property="og:type"        content="website">
+    <meta property="og:site_name"   content="Retrofuturo Digital">
+    <meta property="og:locale"      content="es_CO">
+    <meta property="og:title"       content="Retrofuturo Digital · TV Online">
+    <meta property="og:description" content="Canal de televisión online desde Colombia para el mundo. ¡Míralo gratis, en vivo y 24/7!">
+    <meta property="og:url"         content="https://jonhota77.github.io/Jonhota77canaltv.github.io/">
+    <meta property="og:image"       content="https://jonhota77.github.io/Jonhota77canaltv.github.io/assets/og-image.png">
+    <meta property="og:image:width"  content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt"   content="Retrofuturo Digital - TV Online">
+    <meta name="twitter:card"        content="summary_large_image">
+    <meta name="twitter:title"       content="Retrofuturo Digital · TV Online">
+    <meta name="twitter:description" content="Canal de televisión online desde Colombia para el mundo.">
+    <meta name="twitter:image"       content="https://jonhota77.github.io/Jonhota77canaltv.github.io/assets/og-image.png">
+
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+    <link rel="apple-touch-icon" href="assets/icon-180.png">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href=" https://www.youtube.com/embed/XFCq8rp-fj0?si=WDxvG0nzu-_4jP7f " rel="stylesheet">
+    <!-- Antes aquí había un enlace a un video de YouTube puesto como hoja de estilos:
+         por eso las fuentes Orbitron / Share Tech Mono / Exo 2 nunca cargaban. -->
+    <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;600;700&family=Orbitron:wght@700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -51,7 +76,7 @@
                     <span class="live-dot"></span>
                     <span>EN VIVO</span>
                 </div>
-                <div class="viewer-badge" id="viewer-badge">
+                <div class="viewer-badge" id="viewer-badge" hidden>
                     <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
                         <path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/>
                     </svg>
@@ -82,7 +107,16 @@
                     <span>Twitch</span>
                     <span class="platform-status" id="tw-status"></span>
                 </button>
- 
+
+                <!-- Canal 24/7: películas y programas de programacion.json -->
+                <button class="platform-btn" data-platform="tv247" aria-pressed="false" hidden>
+                    <svg class="platform-icon" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M21 3H3c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h5v2h8v-2h5c1.1 0 1.99-.9 1.99-2L23 5c0-1.1-.9-2-2-2zm0 14H3V5h18v12zM10 7.5v7l5.5-3.5z"/>
+                    </svg>
+                    <span>TV 24/7</span>
+                    <span class="platform-status live" id="tv-status"></span>
+                </button>
+
             </div>
         </div>
  
@@ -97,6 +131,11 @@
                     <span id="watermark-text">▶ YouTube</span>
                 </div>
                 <div class="video-inner" id="video-inner"></div>
+                <!-- Rótulo "Ahora en pantalla" (solo en TV 24/7) -->
+                <div class="now-playing" id="now-playing" hidden>
+                    <span class="now-tag">AHORA</span>
+                    <span class="now-title" id="now-title"></span>
+                </div>
                 <div class="switching-overlay" id="switching-overlay">
                     <div class="switching-spinner"></div>
                     <span>Cambiando señal...</span>
@@ -106,7 +145,19 @@
  
         <!-- ══ TAB NAV ══ -->
         <nav class="tab-nav" role="tablist" aria-label="Secciones del canal">
-            <button class="tab-btn active" data-tab="counter" role="tab" aria-selected="true">
+            <button class="tab-btn" data-tab="guide" role="tab" aria-selected="false" hidden>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11zM7 10h5v5H7z"/>
+                </svg>
+                <span>Programación</span>
+            </button>
+            <button class="tab-btn active" data-tab="share" role="tab" aria-selected="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92s2.92-1.31 2.92-2.92-1.31-2.92-2.92-2.92z"/>
+                </svg>
+                <span>Compartir</span>
+            </button>
+            <button class="tab-btn" data-tab="counter" role="tab" aria-selected="false" hidden>
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
                     <path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/>
                 </svg>
@@ -135,8 +186,35 @@
         <!-- ══ TAB PANELS ══ -->
         <section class="tab-panels">
  
-            <!-- AUDIENCIA -->
-            <div class="tab-panel active" id="tab-counter" role="tabpanel">
+            <!-- PROGRAMACIÓN 24/7 -->
+            <div class="tab-panel" id="tab-guide" role="tabpanel">
+                <div class="guide-now">
+                    <div class="guide-now-head">
+                        <span class="guide-badge">● AHORA</span>
+                        <span class="guide-now-title" id="guide-now-title">—</span>
+                        <span class="guide-now-time" id="guide-now-time"></span>
+                    </div>
+                    <div class="stat-track"><div class="stat-fill" id="guide-progress" style="width:0%"></div></div>
+                </div>
+                <div class="chart-label">A continuación</div>
+                <ol class="guide-list" id="guide-list"></ol>
+            </div>
+
+            <!-- COMPARTIR -->
+            <div class="tab-panel active" id="tab-share" role="tabpanel">
+                <div class="share-grid">
+                    <a class="share-btn sh-whatsapp" id="sh-whatsapp" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+                    <a class="share-btn sh-facebook" id="sh-facebook" target="_blank" rel="noopener noreferrer">Facebook</a>
+                    <a class="share-btn sh-x"        id="sh-x"        target="_blank" rel="noopener noreferrer">X / Twitter</a>
+                    <a class="share-btn sh-telegram" id="sh-telegram" target="_blank" rel="noopener noreferrer">Telegram</a>
+                    <button class="share-btn sh-copy" id="sh-copy" type="button">Copiar enlace</button>
+                    <button class="share-btn sh-native" id="sh-native" type="button" hidden>Más opciones…</button>
+                </div>
+                <p class="donate-thanks">📺 Invita a tus amigos a ver Retrofuturo Digital</p>
+            </div>
+
+            <!-- AUDIENCIA (solo aparece si configuras CONFIG.wsUrl en script.js) -->
+            <div class="tab-panel" id="tab-counter" role="tabpanel">
                 <div class="audience-grid">
                     <div class="stat-card main-stat">
                         <div class="main-stat-number" id="stat-now">--</div>

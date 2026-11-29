@@ -1,0 +1,67 @@
+{
+  "_ayuda": "Parrilla del canal TV 24/7 por franjas horarias (hora de Colombia). Cada franja muestra un canal oficial de YouTube ('canal' = ID que empieza por UC) o una lista de reproducción ('lista' = ID después de list= en la URL). Solo usa canales oficiales que tengan los derechos. Para activar una franja pendiente: pon su 'lista', cambia 'activo' a true y ajusta las horas para que no se cruce con otra.",
+  "zonaHoraria": "America/Bogota",
+
+  "porDefecto": {
+    "titulo": "Cine en español",
+    "genero": "PELÍCULAS",
+    "fuente": "Cinetel Multimedia",
+    "canal": "UCRAFplJ4UGiN86otx8BS7EA"
+  },
+
+  "franjas": [
+    {
+      "desde": "06:00", "hasta": "12:00",
+      "titulo": "Documentales de la mañana",
+      "genero": "DOCUMENTAL",
+      "fuente": "DW Documental",
+      "canal": "UCQ1GpKa15ulyoQuxz7H4rng"
+    },
+    {
+      "desde": "12:00", "hasta": "18:00",
+      "titulo": "Cine de la tarde",
+      "genero": "PELÍCULAS",
+      "fuente": "Cinetel Multimedia",
+      "canal": "UCRAFplJ4UGiN86otx8BS7EA"
+    },
+    {
+      "desde": "18:00", "hasta": "00:00",
+      "titulo": "Cine de la noche",
+      "genero": "PELÍCULAS",
+      "fuente": "Cinetel Multimedia",
+      "canal": "UCRAFplJ4UGiN86otx8BS7EA"
+    },
+    {
+      "desde": "00:00", "hasta": "06:00",
+      "titulo": "Documentales de trasnocho",
+      "genero": "DOCUMENTAL",
+      "fuente": "DW Documental",
+      "canal": "UCQ1GpKa15ulyoQuxz7H4rng"
+    },
+
+    {
+      "_nota": "PENDIENTE: lista de YouTube con películas cristianas en español de canales oficiales.",
+      "activo": false,
+      "desde": "06:00", "hasta": "09:00",
+      "titulo": "Fe y familia",
+      "genero": "CRISTIANA",
+      "lista": ""
+    },
+    {
+      "_nota": "PENDIENTE: lista con películas de acción en español de un canal oficial.",
+      "activo": false,
+      "desde": "20:00", "hasta": "00:00",
+      "titulo": "Noche de acción",
+      "genero": "ACCIÓN",
+      "lista": ""
+    },
+    {
+      "_nota": "PENDIENTE: lista con comedias en español de un canal oficial.",
+      "activo": false,
+      "desde": "14:00", "hasta": "17:00",
+      "titulo": "Tarde de risas",
+      "genero": "COMEDIA",
+      "lista": ""
+    }
+  ]
+}
