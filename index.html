@@ -35,7 +35,7 @@
     <!-- Antes aquí había un enlace a un video de YouTube puesto como hoja de estilos:
          por eso las fuentes Orbitron / Share Tech Mono / Exo 2 nunca cargaban. -->
     <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=11">
+    <link rel="stylesheet" href="styles.css?v=12">
 </head>
 <body>
 <a class="skip" href="#en-vivo">Saltar al canal en vivo</a>
@@ -60,6 +60,7 @@
         <nav class="mainnav" aria-label="Secciones">
             <a href="#en-vivo">En vivo</a>
             <a href="#canales">Canales</a>
+            <a href="#noticias">Noticias</a>
             <a href="#programacion">Programación</a>
             <a href="#compartir">Compartir</a>
         </nav>
@@ -136,6 +137,17 @@
             <div class="channels" id="channel-grid" role="list">
                 <!-- Las tarjetas se crean desde script.js con los canales configurados -->
             </div>
+        </div>
+    </section>
+
+    <!-- ══════════ NOTICIAS EN VIVO ══════════ -->
+    <section class="section section-line" id="noticias" hidden aria-labelledby="noticias-title">
+        <div class="wrap">
+            <div class="section-head">
+                <h2 id="noticias-title">Noticias en vivo</h2>
+                <p>Señales oficiales que transmiten las 24 horas. Lo que ves es la transmisión en directo de cada canal.</p>
+            </div>
+            <div class="channels" id="live-grid" role="list"></div>
         </div>
     </section>
 
@@ -246,6 +258,6 @@
     </div>
 </footer>
 
-<script src="script.js?v=11"></script>
+<script src="script.js?v=12"></script>
 </body>
 </html>

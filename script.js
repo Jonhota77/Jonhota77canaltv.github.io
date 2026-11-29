@@ -456,6 +456,18 @@ function buildChannels() {
         });
     }
     if (live && !live.transmitiendo) list.push(live);   // sin directo: al final
+    // Señales en vivo 24 horas de otros canales (sección "Noticias en vivo")
+    for (const c of (programacion?.directos || [])) {
+        const canal = cleanId(c?.canal);
+        if (!c || c.activo === false || !canal.startsWith("UC") || !cleanId(c.id)) continue;
+        list.push({
+            id: "directo:" + cleanId(c.id), kind: "directo",
+            marca: String(c.nombre || "En vivo"), nombre: String(c.nombre || "En vivo"),
+            descripcion: String(c.descripcion || ""),
+            color: /^#[0-9a-f]{3,8}$/i.test(c.color || "") ? c.color : "var(--navy-2)",
+            canal,
+        });
+    }
     if (isAvailable("youtube")) list.push({ id: "youtube", marca: "YouTube", nombre: "Retrofuturo en YouTube", descripcion: "Nuestra señal en YouTube.", color: "#B3261E" });
     if (isAvailable("twitch"))  list.push({ id: "twitch",  marca: "Twitch",  nombre: "Retrofuturo en Twitch",  descripcion: "Nuestra señal en Twitch.",  color: "#5B3FA6" });
     return list;
@@ -472,13 +484,17 @@ function isAvailable(platform) {
     if (platform === "tv247")   return !!schedule;
     if (String(platform).startsWith("canal:")) return !!channelById(platform);
     if (platform === "envivo") return !!channelById("envivo");
+    if (String(platform).startsWith("directo:")) return !!channelById(platform);
     return false;
 }
 
 function renderChannelCards() {
     const grid = $("channel-grid");
+    const liveGrid = $("live-grid");
     grid.replaceChildren();
+    liveGrid?.replaceChildren();
     for (const ch of CHANNELS) {
+        const destino = ch.kind === "directo" && liveGrid ? liveGrid : grid;
         const card = document.createElement("article");
         card.className = "channel";
         card.setAttribute("role", "listitem");
@@ -490,7 +506,7 @@ function renderChannelCards() {
         const pn = document.createElement("span");
         pn.className = "plate-name";
         const small = document.createElement("small");
-        small.textContent = "Retrofuturo";
+        small.textContent = ch.kind === "directo" ? "En vivo 24 horas" : "Retrofuturo";
         pn.append(small, document.createTextNode(ch.marca));
         plate.append(pn);
 
@@ -521,8 +537,9 @@ function renderChannelCards() {
         });
         body.append(status, now, desc, btn);
         card.append(plate, body);
-        grid.append(card);
+        destino.append(card);
     }
+    if ($("noticias")) $("noticias").hidden = !CHANNELS.some(c => c.kind === "directo");
 }
 
 function updateChannelCards() {
@@ -632,6 +649,13 @@ function loadPlatform(platform, animate = false) {
         if (platform === "tv247")       playTv247();
         else if (platform === "twitch") { setIframe(buildTwitchUrl()); renderOnAirChannel(ch); }
         else if (platform === "youtube") { setIframe(buildYouTubeUrl()); renderOnAirChannel(ch); }
+        else if (ch.kind === "directo") {
+            const p = new URLSearchParams({ channel: ch.canal, autoplay: "1", rel: "0", playsinline: "1", mute: CONFIG.youtube.mute ? "1" : "0" });
+            setIframe(`https://www.youtube.com/embed/live_stream?${p}`);
+            renderOnAirChannel(ch);
+            $("now-title").textContent = ch.nombre;
+            $("now-playing").hidden = false;
+        }
         else if (platform === "envivo") {
             if (ch.transmitiendo) {
                 const p = new URLSearchParams({ channel: ch.canal, autoplay: "1", rel: "0", playsinline: "1", mute: CONFIG.youtube.mute ? "1" : "0" });
