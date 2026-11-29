@@ -127,6 +127,7 @@ async function loadSchedule() {
             .filter(it => it && it.activo !== false)
             .map(it => ({
                 titulo:      String(it.titulo || "Sin título"),
+                genero:      String(it.genero || ""),
                 descripcion: String(it.descripcion || ""),
                 tipo:        it.tipo === "video" ? "video" : "youtube",
                 id:          cleanId(it.id),
@@ -160,7 +161,7 @@ function whatsOn(now = Date.now()) {
 function renderGuide() {
     if (!schedule) return;
     const cur = whatsOn();
-    $("guide-now-title").textContent = cur.item.titulo;
+    $("guide-now-title").textContent = (cur.item.genero ? cur.item.genero + " · " : "") + cur.item.titulo;
     const startAt = new Date(Date.now() - cur.offset * 1000);
     const endAt   = new Date(Date.now() + cur.remaining * 1000);
     $("guide-now-time").textContent = `${fmtClock(startAt)} – ${fmtClock(endAt)}`;
@@ -179,7 +180,14 @@ function renderGuide() {
         const title = document.createElement("span");
         title.className = "guide-title";
         title.textContent = it.titulo;
-        li.append(time, title);
+        li.append(time);
+        if (it.genero) {
+            const tag = document.createElement("span");
+            tag.className = "guide-genre";
+            tag.textContent = it.genero;
+            li.append(tag);
+        }
+        li.append(title);
         if (it.descripcion) li.title = it.descripcion;
         list.appendChild(li);
         t += it.duracion * 1000;
@@ -206,6 +214,13 @@ function playTv247() {
         v.playsInline = true;
         v.muted = !!CONFIG.youtube.mute;
         v.addEventListener("loadedmetadata", () => { v.currentTime = cur.offset; }, { once: true });
+        // Si el archivo no carga (servidor caído, formato no soportado), avisa en pantalla
+        v.addEventListener("error", () => {
+            const msg = document.createElement("div");
+            msg.className = "tv-error";
+            msg.textContent = "Señal interrumpida · Volvemos enseguida con el siguiente programa";
+            $("video-inner").replaceChildren(msg);
+        }, { once: true });
         // Si el navegador bloquea el audio, reintenta silenciado
         v.addEventListener("canplay", () => v.play().catch(() => { v.muted = true; v.play().catch(() => {}); }), { once: true });
         $("video-inner").replaceChildren(v);
