@@ -580,38 +580,79 @@ button { font: inherit; color: inherit; cursor: pointer; }
     .now-title { max-width: 26ch; }
 }
 
-/* ══════════ PUBLICIDAD EN LA COLUMNA DERECHA (al lado del video) ══════════ */
+/* ══════════ TARJETA DE PUBLICIDAD (al lado del video, nunca encima) ══════════
+   Pensada para leerse de lejos: fondo con el color de la marca, letra
+   blanca grande, pocas palabras, un botón de acción y los teléfonos. */
 .onair .ad-ticker {
-    flex-direction: column; margin-top: 1rem; min-height: 0;
-    box-shadow: 0 6px 22px rgba(0,0,0,.25);
+    display: block; margin-top: 1rem; min-height: 0;
+    background: transparent; border-radius: var(--r-md);
+    box-shadow: 0 10px 28px rgba(0,0,0,.3);
 }
-.onair .ad-label {
-    writing-mode: horizontal-tb; transform: none;
-    border-left: 0; border-bottom: 1px solid var(--line);
-    padding: .3rem .9rem; font-size: .68rem;
+.onair .ad-label { display: none; }
+.spot {
+    position: relative;
+    display: grid; gap: .55rem; align-content: start;
+    background: var(--ad-color, var(--navy)); color: #fff;
+    padding: 1rem 1.2rem 1.35rem;
+    border-radius: var(--r-md); overflow: hidden;
+    box-shadow: inset 0 0 0 2px rgba(255,255,255,.28);
+    min-height: 290px;
 }
-.onair .ad-item {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: "brand" "msg" "actions";
-    gap: .45rem; padding: 1rem 1.1rem 1.1rem;
-    min-height: 210px; align-content: start;
+.spot-head {
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: .8rem; font-weight: 700; color: rgba(255,255,255,.8);
 }
-.onair .ad-item .ad-brand { font-size: clamp(1.3rem, 1rem + .6vw, 1.6rem); align-self: start; }
-.onair .ad-item .ad-msg { font-size: 1rem; line-height: 1.45; }
-.onair .ad-item .ad-actions {
-    display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem;
-    margin-top: .35rem; text-align: left;
+.spot-count { font-variant-numeric: tabular-nums; }
+.spot-brand {
+    font-family: var(--f-display); font-weight: 800; font-stretch: 108%;
+    font-size: clamp(1.65rem, 1.2rem + 1vw, 2.15rem); line-height: 1.05;
+    text-wrap: balance;
 }
-.onair .ad-item .ad-wa { font-size: .95rem; padding: .65rem 1.1rem; }
-.onair .ad-item .ad-tel { font-size: 1.15rem; }
+.spot-lema {
+    font-size: clamp(1.2rem, 1rem + .45vw, 1.45rem); font-weight: 600; line-height: 1.25;
+    color: #fff; text-wrap: balance;
+}
+.spot-cta {
+    display: flex; align-items: center; justify-content: center; gap: .55rem;
+    margin-top: .35rem; padding: .8rem 1rem;
+    background: #fff; color: var(--ad-color, var(--navy));
+    border-radius: var(--r-sm); text-decoration: none;
+    font-weight: 800; font-size: 1.12rem; line-height: 1.2; text-align: center;
+}
+.spot-cta svg { width: 1.45em; height: 1.45em; flex: none; color: #1E9E5A; }
+.spot-cta:hover { background: #F1F4FA; }
+.spot-cta:focus-visible, .spot-tel:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.spot-tels { display: flex; flex-wrap: wrap; align-items: baseline; gap: .1rem .9rem; margin-top: .1rem; }
+.spot-tels-label { font-size: .95rem; font-weight: 600; color: rgba(255,255,255,.85); }
+.spot-tel {
+    color: #fff; text-decoration: none; font-weight: 800;
+    font-size: clamp(1.3rem, 1.1rem + .4vw, 1.5rem);
+    font-variant-numeric: tabular-nums; letter-spacing: .01em;
+}
+.spot-tel:hover { text-decoration: underline; text-underline-offset: 4px; }
+.spot-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 5px; background: rgba(255,255,255,.22); }
+.spot-bar span { display: block; height: 100%; width: 100%; background: #fff; transform-origin: left; animation: spotBar linear forwards; }
+@keyframes spotBar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.ad-ticker:hover .spot-bar span, .ad-ticker:focus-within .spot-bar span { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+    .spot-bar { display: none; }
+    .spot.ad-enter { animation: none; }
+}
 .onair .onair-sponsor { margin-top: .8rem; }
+/* Ventanas bajas (portátiles con barras del navegador): ganar alto para la tarjeta */
+@media (min-width: 1001px) and (max-height: 720px) {
+    .onair-time { display: none; }
+    .onair .ad-ticker { margin-top: .8rem; }
+}
 /* Tableta y celular: la publicidad sale justo debajo del video */
 @media (max-width: 1000px) {
     .onair .ad-ticker, .onair .onair-sponsor { grid-column: 1 / -1; }
     .onair .ad-ticker { grid-row: 1; margin: 0 0 1.1rem; }
+    .spot { grid-template-columns: minmax(0, 1fr) auto; column-gap: 1.5rem; min-height: 0; }
+    .spot-head, .spot-brand, .spot-lema { grid-column: 1 / -1; }
     .onair .onair-next { grid-row: 2 / span 5; }
-    .onair .ad-item { min-height: 0; }
 }
 @media (max-width: 760px) {
     .onair .ad-ticker { order: -1; margin: .25rem 0 1rem; }
+    .spot { grid-template-columns: minmax(0, 1fr); }
 }
