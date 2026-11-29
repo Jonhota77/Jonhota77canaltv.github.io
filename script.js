@@ -689,7 +689,7 @@ function loadPlatform(platform, animate = false) {
 
 // ═══════════════════════════════════════════
 //  PUBLICIDAD (publicidad.json)
-//  Todo va FUERA del reproductor de YouTube: cinta debajo del video,
+//  Todo va FUERA del reproductor de YouTube: tarjeta al lado del video,
 //  patrocinador en el panel lateral y sección de servicios.
 // ═══════════════════════════════════════════
 let ads = null;
@@ -709,6 +709,7 @@ async function loadAds() {
             .map(a => ({
                 id: cleanId(a.id),
                 marca: String(a.marca), mensaje: String(a.mensaje), detalle: String(a.detalle || ""),
+                lema: String(a.lema || a.mensaje), accion: String(a.accion || "Escríbenos por WhatsApp"),
                 telefonos: (Array.isArray(a.telefonos) ? a.telefonos : []).map(String).filter(t => /\d{7,}/.test(t)),
                 whatsapp: String(a.whatsapp || "").replace(/\D/g, ""),
                 textoWhatsapp: String(a.textoWhatsapp || ""),
@@ -771,18 +772,70 @@ function adNode(ad, compact) {
     return wrap;
 }
 
+// Tarjeta de anuncio al lado del video, pensada para leerse de lejos:
+// marca grande, lema corto, botón de acción y teléfonos en grande.
+function adSpot(ad) {
+    const el = (tag, cls, text) => {
+        const n = document.createElement(tag);
+        if (cls) n.className = cls;
+        if (text != null) n.textContent = text;
+        return n;
+    };
+    const card = el("div", "spot ad-enter");
+    card.style.setProperty("--ad-color", ad.color);
+
+    const head = el("div", "spot-head");
+    head.append(el("span", "", "Publicidad"));
+    if (ads.list.length > 1) head.append(el("span", "spot-count", `${adIndex + 1} de ${ads.list.length}`));
+
+    card.append(head, el("strong", "spot-brand", ad.marca), el("p", "spot-lema", ad.lema));
+
+    if (ad.whatsapp) {
+        const cta = el("a", "spot-cta");
+        cta.href = waLink(ad.whatsapp, ad.textoWhatsapp);
+        cta.target = "_blank";
+        cta.rel = "noopener noreferrer";
+        cta.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3Zm0 1.8a7.2 7.2 0 1 1-3.7 13.4l-.3-.2-2.7.7.7-2.6-.2-.3A7.2 7.2 0 0 1 12 4.8Zm-3 3.6c-.2 0-.5 0-.7.3-.2.3-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.8 2.8 4.4 3.8 2.1.8 2.6.7 3 .6.5 0 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2l-.4-.3-1.7-.8c-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6 6 0 0 1-3-2.6c-.2-.4.2-.4.6-1.2.1-.1 0-.3 0-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4H9Z"/></svg>';
+        cta.append(el("span", "", ad.accion));
+        card.append(cta);
+    }
+
+    const tels = ad.telefonos.slice(0, 2);
+    if (tels.length) {
+        const row = el("div", "spot-tels");
+        row.append(el("span", "spot-tels-label", "Llama al"));
+        tels.forEach(t => {
+            const a = el("a", "spot-tel", fmtPhone(t));
+            a.href = "tel:+57" + String(t).replace(/\D/g, "").replace(/^57/, "");
+            row.append(a);
+        });
+        card.append(row);
+    }
+
+    // Barra que muestra cuánto falta para el siguiente anuncio
+    if (ads.list.length > 1) {
+        const bar = el("div", "spot-bar");
+        const fill = el("span");
+        fill.style.animationDuration = ads.seconds + "s";
+        bar.append(fill);
+        card.append(bar);
+    }
+    return card;
+}
+
 function showAd(i) {
     const slot = $("ad-slot");
     if (!ads || !slot) return;
     adIndex = (i + ads.list.length) % ads.list.length;
-    const node = adNode(ads.list[adIndex], true);
-    node.classList.add("ad-enter");
-    slot.replaceChildren(node);
+    slot.replaceChildren(adSpot(ads.list[adIndex]));
 }
 
 function startAdTicker() {
     clearInterval(adTimer);
     if (!ads || ads.list.length < 2) return;
+    // La barra vuelve a empezar junto con el reloj (p. ej. después de pausar)
+    const fill = document.querySelector("#ad-slot .spot-bar span");
+    if (fill) { fill.style.animationName = "none"; void fill.offsetWidth; fill.style.animationName = ""; }
     adTimer = setInterval(() => showAd(adIndex + 1), ads.seconds * 1000);
 }
 

@@ -1,11 +1,13 @@
 {
-  "_ayuda": "Anuncios de Retrofuturo Digital. Aparecen en la cinta debajo del video (rotan cada pocos segundos) y en la sección 'Servicios que te recomendamos'. Para quitar uno sin borrarlo pon \"activo\": false. 'whatsapp' es el número con el que abre el botón; 'telefonos' son los números que se muestran. 'patrocinios' une el título de una franja de programacion.json con el id de un anuncio.",
-  "segundosPorAnuncio": 9,
+  "_ayuda": "Anuncios de Retrofuturo Digital. Aparecen en la tarjeta de publicidad al lado del video (rotan cada 'segundosPorAnuncio') y en la sección de servicios. 'lema' es la frase corta que sale en grande (máximo 7 palabras para que se lea de lejos); 'accion' es el texto del botón de WhatsApp; 'mensaje' y 'detalle' son el texto largo de la sección de servicios. Para quitar uno sin borrarlo pon \"activo\": false. 'whatsapp' es el número con el que abre el botón; 'telefonos' son los números que se muestran. 'patrocinios' une el título de una franja de programacion.json con el id de un anuncio.",
+  "segundosPorAnuncio": 12,
   "whatsappAnunciantes": "573164309001",
   "anuncios": [
     {
       "id": "gps",
       "marca": "BOBITEC y GPS Platform",
+      "lema": "Tu vehículo vigilado las 24 horas",
+      "accion": "Cotiza tu GPS",
       "mensaje": "Seguridad para tu vehículo: míralo en tiempo real desde tu celular, las 24 horas.",
       "detalle": "Rastreo satelital para carros, motos y camionetas. Te ayudamos con el equipo y la instalación.",
       "telefonos": [
@@ -19,6 +21,8 @@
     {
       "id": "software",
       "marca": "Desarrollo de software",
+      "lema": "Dinos tu idea y la creamos",
+      "accion": "Cotiza tu proyecto",
       "mensaje": "Dinos tu idea y nosotros la creamos.",
       "detalle": "Aplicaciones para celular, páginas web y sistemas a la medida de tu negocio. Por Jonh Jota Soluciones.",
       "telefonos": [
@@ -31,6 +35,8 @@
     {
       "id": "bots",
       "marca": "Bots para tu negocio",
+      "lema": "Bots de trading y para tu negocio",
+      "accion": "Quiero mi bot",
       "mensaje": "Bots para trading de criptomonedas y acciones, y bots a la medida de lo que necesites.",
       "detalle": "Automatiza tus operaciones, la atención a tus clientes y tus tareas repetitivas. Recuerda: toda inversión tiene riesgo. Por Jonh Jota Soluciones.",
       "telefonos": [
@@ -43,6 +49,8 @@
     {
       "id": "computadores",
       "marca": "Computadores y mantenimiento",
+      "lema": "Computadores, RAM, discos y mantenimiento",
+      "accion": "Cotiza por WhatsApp",
       "mensaje": "Venta de computadores, memorias RAM y discos sólidos. Mantenimiento para que tu equipo vuelva a andar rápido.",
       "detalle": "¿Tu computador está lento? Te ayudamos con mantenimiento, cambio a disco sólido y más memoria RAM. Por Jonh Jota Soluciones.",
       "telefonos": [
@@ -55,6 +63,8 @@
     {
       "id": "bipy",
       "marca": "Bipy",
+      "lema": "Taxi, carga y domicilios en una app",
+      "accion": "Pide la app por WhatsApp",
       "mensaje": "Taxi, transporte intermunicipal, carga y domicilios en una sola app. Escríbenos y te enviamos las apps para que las descargues en tu celular.",
       "detalle": "¿Eres conductor? Escríbenos también y sé de los primeros en trabajar con Bipy.",
       "telefonos": [
@@ -67,6 +77,8 @@
     {
       "id": "dini",
       "marca": "Restaurante Dini",
+      "lema": "Sabor de casa, a domicilio en Ipiales",
+      "accion": "Haz tu pedido",
       "mensaje": "Sabor de casa en Ipiales: arroz paisa, empanadas y mucho más. Pide a domicilio en todo Ipiales.",
       "detalle": "Y si nos visitas, quédate a jugar una partida de ajedrez mientras disfrutas tu comida.",
       "telefonos": [
@@ -79,6 +91,8 @@
     {
       "id": "tecniprint",
       "marca": "Tecniprint",
+      "lema": "Impresoras y computadores en buenas manos",
+      "accion": "Cotiza tu reparación",
       "mensaje": "Tu impresora y tu computador, en buenas manos. Venta y reparación en Ipiales.",
       "detalle": "Atendemos a todo Nariño, al resto de Colombia y al Ecuador.",
       "telefonos": [
@@ -90,8 +104,10 @@
     },
     {
       "id": "yaqueline",
-      "marca": "Yaqueline Barón, agente inmobiliaria",
-      "mensaje": "El hogar que buscas empieza con una buena asesoría.",
+      "marca": "Yaqueline Barón",
+      "lema": "Agente inmobiliaria: tu hogar empieza aquí",
+      "accion": "Pide asesoría",
+      "mensaje": "Agente inmobiliaria. El hogar que buscas empieza con una buena asesoría.",
       "detalle": "Te acompaño a comprar, vender o arrendar tu casa, apartamento, lote o local, con confianza de principio a fin.",
       "telefonos": [
         "3218517788"
