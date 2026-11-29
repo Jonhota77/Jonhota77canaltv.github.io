@@ -5,7 +5,7 @@
   "anuncios": [
     {
       "id": "gps",
-      "marca": "GPS Platform",
+      "marca": "BOBITEC y GPS Platform",
       "mensaje": "Seguridad para tu vehículo: míralo en tiempo real desde tu celular, las 24 horas.",
       "detalle": "Rastreo satelital para carros, motos y camionetas. Te ayudamos con el equipo y la instalación.",
       "telefonos": [
@@ -13,33 +13,31 @@
         "3168614180"
       ],
       "whatsapp": "573164309001",
-      "textoWhatsapp": "Hola, vi el anuncio de GPS Platform en Retrofuturo Digital y quiero información.",
+      "textoWhatsapp": "Hola, vi el anuncio de BOBITEC y GPS Platform en Retrofuturo Digital y quiero información.",
       "color": "#0E2A5C"
     },
     {
       "id": "software",
       "marca": "Desarrollo de software",
-      "mensaje": "Desarrollo de software: dinos tu idea y nosotros la creamos.",
+      "mensaje": "Dinos tu idea y nosotros la creamos.",
       "detalle": "Aplicaciones para celular, páginas web y sistemas a la medida de tu negocio. Por Jonh Jota Soluciones.",
       "telefonos": [
-        "3164309001",
         "3168614180"
       ],
-      "whatsapp": "573164309001",
+      "whatsapp": "573168614180",
       "textoWhatsapp": "Hola, vi el anuncio en Retrofuturo Digital. Tengo una idea de software y quiero cotizar.",
       "color": "#2F63B8"
     },
     {
       "id": "bots",
       "marca": "Bots para tu negocio",
-      "mensaje": "Desarrollo de bots para tus necesidades: que trabajen por ti las 24 horas.",
-      "detalle": "Automatiza la atención a tus clientes, avisos y tareas repetitivas. Por Jonh Jota Soluciones.",
+      "mensaje": "Bots para trading de criptomonedas y acciones, y bots a la medida de lo que necesites.",
+      "detalle": "Automatiza tus operaciones, la atención a tus clientes y tus tareas repetitivas. Recuerda: toda inversión tiene riesgo. Por Jonh Jota Soluciones.",
       "telefonos": [
-        "3164309001",
         "3168614180"
       ],
-      "whatsapp": "573164309001",
-      "textoWhatsapp": "Hola, vi el anuncio en Retrofuturo Digital y quiero un bot para mi negocio.",
+      "whatsapp": "573168614180",
+      "textoWhatsapp": "Hola, vi el anuncio en Retrofuturo Digital y quiero información sobre bots.",
       "color": "#1D6B52"
     },
     {
@@ -48,31 +46,68 @@
       "mensaje": "Venta de computadores, memorias RAM y discos sólidos. Mantenimiento para que tu equipo vuelva a andar rápido.",
       "detalle": "¿Tu computador está lento? Te ayudamos con mantenimiento, cambio a disco sólido y más memoria RAM. Por Jonh Jota Soluciones.",
       "telefonos": [
-        "3164309001",
         "3168614180"
       ],
-      "whatsapp": "573164309001",
+      "whatsapp": "573168614180",
       "textoWhatsapp": "Hola, vi el anuncio en Retrofuturo Digital y quiero información sobre computadores.",
       "color": "#9A3412"
     },
     {
       "id": "bipy",
       "marca": "Bipy",
-      "mensaje": "Taxi, transporte intermunicipal, carga y domicilios en una sola app. Muy pronto en Ipiales.",
-      "detalle": "¿Eres conductor? Escríbenos y sé de los primeros en trabajar con Bipy.",
+      "mensaje": "Taxi, transporte intermunicipal, carga y domicilios en una sola app. Escríbenos y te enviamos las apps para que las descargues en tu celular.",
+      "detalle": "¿Eres conductor? Escríbenos también y sé de los primeros en trabajar con Bipy.",
       "telefonos": [
-        "3164309001",
         "3168614180"
       ],
-      "whatsapp": "573164309001",
-      "textoWhatsapp": "Hola, vi el anuncio de Bipy en Retrofuturo Digital y quiero más información.",
+      "whatsapp": "573168614180",
+      "textoWhatsapp": "Hola, vi el anuncio de Bipy en Retrofuturo Digital. ¿Me envías la app para descargarla en mi celular?",
       "color": "#5E4592"
+    },
+    {
+      "id": "dini",
+      "marca": "Restaurante Dini",
+      "mensaje": "Sabor de casa en Ipiales: arroz paisa, empanadas y mucho más. Pide a domicilio en todo Ipiales.",
+      "detalle": "Y si nos visitas, quédate a jugar una partida de ajedrez mientras disfrutas tu comida.",
+      "telefonos": [
+        "3006900245"
+      ],
+      "whatsapp": "573006900245",
+      "textoWhatsapp": "Hola, vi el anuncio de Restaurante Dini en Retrofuturo Digital y quiero hacer un pedido.",
+      "color": "#B45309"
+    },
+    {
+      "id": "tecniprint",
+      "marca": "Tecniprint",
+      "mensaje": "Tu impresora y tu computador, en buenas manos. Venta y reparación en Ipiales.",
+      "detalle": "Atendemos a todo Nariño, al resto de Colombia y al Ecuador.",
+      "telefonos": [
+        "3136514767"
+      ],
+      "whatsapp": "573136514767",
+      "textoWhatsapp": "Hola, vi el anuncio de Tecniprint en Retrofuturo Digital y necesito ayuda con mi impresora o computador.",
+      "color": "#0F6E56"
+    },
+    {
+      "id": "yaqueline",
+      "marca": "Yaqueline Barón, agente inmobiliaria",
+      "mensaje": "El hogar que buscas empieza con una buena asesoría.",
+      "detalle": "Te acompaño a comprar, vender o arrendar tu casa, apartamento, lote o local, con confianza de principio a fin.",
+      "telefonos": [
+        "3218517788"
+      ],
+      "whatsapp": "573218517788",
+      "textoWhatsapp": "Hola Yaqueline, vi tu anuncio en Retrofuturo Digital y quiero asesoría inmobiliaria.",
+      "color": "#7A2C5E"
     }
   ],
   "patrocinios": {
     "Noche de acción": "gps",
     "Documentales del mediodía": "software",
     "Documentales de trasnocho": "bots",
-    "Noche de risas": "bipy"
+    "Noche de risas": "bipy",
+    "Fe y familia": "dini",
+    "Mañana infantil con Plaza Sésamo": "tecniprint",
+    "Tarde infantil con Superlibro": "yaqueline"
   }
 }

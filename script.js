@@ -760,11 +760,11 @@ function adNode(ad, compact) {
         actions.append(wa);
     }
     ad.telefonos.forEach((t, i) => {
-        if (compact && i > 0) return;           // en la cinta solo cabe un número
+        if (compact && i > 1) return;           // en la cinta caben hasta dos números
         const tel = document.createElement("a");
         tel.className = "ad-tel";
         tel.href = "tel:+57" + String(t).replace(/\D/g, "").replace(/^57/, "");
-        tel.textContent = (i === 0 && !compact ? "Llamar al " : compact ? "" : "o al ") + fmtPhone(t);
+        tel.textContent = (compact ? "" : i === 0 ? "Llamar al " : "o al ") + fmtPhone(t);
         actions.append(tel);
     });
     wrap.append(actions);
