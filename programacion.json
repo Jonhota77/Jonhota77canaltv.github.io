@@ -1,5 +1,5 @@
 {
-  "_ayuda": "Parrilla del canal TV 24/7 por franjas horarias (hora de Colombia). Cada franja muestra un canal oficial de YouTube ('canal' = ID que empieza por UC) o una lista de reproducción ('lista' = ID después de list= en la URL). Solo usa canales oficiales que tengan los derechos. Para activar una franja pendiente: pon su 'lista', cambia 'activo' a true y ajusta las horas para que no se cruce con otra.",
+  "_ayuda": "Parrilla del canal TV 24/7 por franjas horarias (hora de Colombia). Cada franja muestra un canal oficial de YouTube ('canal' = ID que empieza por UC) o una lista de reproducción ('lista' = ID después de list= en la URL). Solo usa canales oficiales que tengan los derechos. Para activar una franja pendiente: pon su 'lista', cambia 'activo' a true y ajusta las horas para que no se cruce con otra. Para una lista hecha a mano usa 'videos': [\"ID1\",\"ID2\"].",
   "zonaHoraria": "America/Bogota",
   "_enVivo": "Tu canal de YouTube para transmisiones en directo. Pon tu ID de canal (empieza por UC) en 'canal'. Cuando vayas a transmitir cambia 'transmitiendo' a true; al terminar, vuelve a false.",
   "enVivo": {
@@ -29,6 +29,29 @@
       "fuente": "DW Documental",
       "color": "#1D6B52",
       "canal": "UCQ1GpKa15ulyoQuxz7H4rng"
+    },
+    {
+      "id": "fe",
+      "marca": "Fe",
+      "nombre": "Retrofuturo Fe",
+      "descripcion": "La película JESÚS y la vida de Jesús según el Evangelio de Juan, en español.",
+      "fuente": "Jesus Film Project",
+      "color": "#5E4592",
+      "videos": [
+        "cZ_C8oar-rc",
+        "iyuI3hYOuvE",
+        "Hrg5EYMLFXg"
+      ],
+      "_videos": "cZ_C8oar-rc = JESÚS (película completa, castellano) · iyuI3hYOuvE = La vida de Jesús (Evangelio de Juan) · Hrg5EYMLFXg = La historia de la Pascua"
+    },
+    {
+      "id": "infantil",
+      "marca": "Infantil",
+      "nombre": "Retrofuturo Infantil",
+      "descripcion": "Pocoyó en español latino, para los más pequeños.",
+      "fuente": "Pocoyó Latino, canal oficial",
+      "color": "#1B7FA3",
+      "canal": "UCsgF-BQ-ZotYbLA6QeJuRVw"
     }
   ],
   "porDefecto": {
@@ -39,30 +62,6 @@
   },
   "franjas": [
     {
-      "desde": "06:00",
-      "hasta": "12:00",
-      "titulo": "Documentales de la mañana",
-      "genero": "DOCUMENTAL",
-      "fuente": "DW Documental",
-      "canal": "UCQ1GpKa15ulyoQuxz7H4rng"
-    },
-    {
-      "desde": "12:00",
-      "hasta": "18:00",
-      "titulo": "Cine de la tarde",
-      "genero": "PELÍCULAS",
-      "fuente": "Cinetel Multimedia",
-      "canal": "UCRAFplJ4UGiN86otx8BS7EA"
-    },
-    {
-      "desde": "18:00",
-      "hasta": "00:00",
-      "titulo": "Cine de la noche",
-      "genero": "PELÍCULAS",
-      "fuente": "Cinetel Multimedia",
-      "canal": "UCRAFplJ4UGiN86otx8BS7EA"
-    },
-    {
       "desde": "00:00",
       "hasta": "06:00",
       "titulo": "Documentales de trasnocho",
@@ -71,13 +70,60 @@
       "canal": "UCQ1GpKa15ulyoQuxz7H4rng"
     },
     {
-      "_nota": "PENDIENTE: lista de YouTube con películas cristianas en español de canales oficiales.",
-      "activo": false,
       "desde": "06:00",
-      "hasta": "09:00",
+      "hasta": "08:00",
       "titulo": "Fe y familia",
       "genero": "CRISTIANA",
-      "lista": ""
+      "fuente": "Jesus Film Project",
+      "videos": [
+        "cZ_C8oar-rc",
+        "iyuI3hYOuvE",
+        "Hrg5EYMLFXg"
+      ]
+    },
+    {
+      "desde": "08:00",
+      "hasta": "11:00",
+      "titulo": "Mañana infantil con Plaza Sésamo",
+      "genero": "INFANTIL",
+      "fuente": "Plaza Sésamo, canal oficial",
+      "canal": "UC2H_ikinZV8cHVGawVENHpg"
+    },
+    {
+      "desde": "11:00",
+      "hasta": "14:00",
+      "titulo": "Documentales del mediodía",
+      "genero": "DOCUMENTAL",
+      "fuente": "DW Documental",
+      "canal": "UCQ1GpKa15ulyoQuxz7H4rng"
+    },
+    {
+      "desde": "14:00",
+      "hasta": "17:00",
+      "titulo": "Tarde infantil con Superlibro",
+      "genero": "INFANTIL",
+      "fuente": "Superlibro, canal oficial",
+      "canal": "UCu9-HLbjEbczQDBXzEqaSVQ"
+    },
+    {
+      "desde": "17:00",
+      "hasta": "19:00",
+      "titulo": "Fe y familia",
+      "genero": "CRISTIANA",
+      "fuente": "Jesus Film Project",
+      "videos": [
+        "cZ_C8oar-rc",
+        "iyuI3hYOuvE",
+        "Hrg5EYMLFXg"
+      ]
+    },
+    {
+      "desde": "19:00",
+      "hasta": "00:00",
+      "titulo": "Cine de la noche",
+      "genero": "PELÍCULAS",
+      "fuente": "Cinetel Multimedia",
+      "canal": "UCRAFplJ4UGiN86otx8BS7EA"
     },
     {
       "_nota": "PENDIENTE: lista con películas de acción en español de un canal oficial.",

@@ -165,6 +165,24 @@ function ytListFrom(f) {
     return c.startsWith("UC") ? "UU" + c.slice(2) : "";
 }
 
+// Lista de videos sueltos (para cuando no hay una lista de YouTube lista)
+const videosFrom = (f) => (Array.isArray(f?.videos) ? f.videos : []).map(cleanId).filter(Boolean);
+const hasSource  = (f) => !!(f && (f.list || f.videos?.length));
+
+// URL de inserción para una franja o canal con "lista", "canal" o "videos"
+function embedFor(src, extra = {}) {
+    const p = new URLSearchParams({
+        autoplay: "1", loop: "1", rel: "0", modestbranding: "1", playsinline: "1",
+        mute: CONFIG.youtube.mute ? "1" : "0", ...extra,
+    });
+    if (src.videos?.length) {
+        p.set("playlist", src.videos.join(","));
+        return `https://www.youtube.com/embed/${src.videos[0]}?${p}`;
+    }
+    p.set("list", src.list);
+    return `https://www.youtube.com/embed/videoseries?${p}`;
+}
+
 function parseFranjas(data) {
     const norm = (f) => f && ({
         titulo: String(f.titulo || "Programación"),
@@ -173,15 +191,16 @@ function parseFranjas(data) {
         desde:  hhmmToMin(f.desde),
         hasta:  hhmmToMin(f.hasta),
         list:   ytListFrom(f),
+        videos: videosFrom(f),
     });
     const porDefecto = norm(data.porDefecto);
     const franjas = data.franjas
         .filter(f => f && f.activo !== false)
         .map(norm)
-        .filter(f => f.list || (porDefecto && porDefecto.list));
-    if (!franjas.length && !(porDefecto && porDefecto.list)) return null;
+        .filter(f => hasSource(f) || hasSource(porDefecto));
+    if (!franjas.length && !hasSource(porDefecto)) return null;
     // Sin contenido por defecto válido, se usa la primera franja
-    const defecto = (porDefecto && porDefecto.list) ? porDefecto : { ...franjas[0], desde: 0, hasta: 0 };
+    const defecto = hasSource(porDefecto) ? porDefecto : { ...franjas[0], desde: 0, hasta: 0 };
     return { modo: "franjas", zona: data.zonaHoraria || "America/Bogota", franjas, porDefecto: defecto };
 }
 
@@ -205,7 +224,7 @@ function franjaActual() {
     // Termina cuando acabe su horario o cuando empiece cualquier otra franja (lo que pase primero)
     const inicios = schedule.franjas.filter(x => x !== f).map(x => minHasta(m, x.desde));
     const fin = Math.min(enHorario ? minHasta(m, f.hasta) : 1440, ...inicios);
-    const usar = f.list ? f : schedule.porDefecto;   // franja sin lista → contenido por defecto
+    const usar = hasSource(f) ? f : schedule.porDefecto;   // franja sin lista → contenido por defecto
     return { franja: f, usar, restanteMin: fin, minuto: m, esDefecto: !enHorario };
 }
 
@@ -247,11 +266,7 @@ function playFranjas() {
     const { franja, usar, restanteMin } = franjaActual();
     $("now-title").textContent = franja.titulo;
     $("now-playing").hidden = false;
-    const p = new URLSearchParams({
-        list: usar.list, autoplay: "1", loop: "1", rel: "0",
-        modestbranding: "1", playsinline: "1", mute: CONFIG.youtube.mute ? "1" : "0",
-    });
-    setIframe(`https://www.youtube.com/embed/videoseries?${p}`);
+    setIframe(embedFor(usar));
     renderGuide();
     // Al terminar la franja, cambia sola a la siguiente
     tvTimer = setTimeout(() => { if (currentPlatform === "tv247") playTv247(); }, Math.ceil(restanteMin * 60 + 2) * 1000);
@@ -421,13 +436,14 @@ function buildChannels() {
     if (live?.transmitiendo) list.push(live);   // en directo: primero en la lista
     if (schedule) list.push({
         id: "tv247", marca: "24/7", nombre: "Retrofuturo 24/7",
-        descripcion: "La parrilla del canal: documentales en la mañana y cine en la tarde y la noche.",
+        descripcion: "La parrilla del canal: documentales, programas infantiles, fe y familia, y cine en la noche.",
         color: "var(--ch-247)",
     });
     for (const c of (programacion?.canales || [])) {
         if (!c || c.activo === false) continue;
         const ytList = ytListFrom(c);
-        if (!ytList || !cleanId(c.id)) continue;
+        const videos = videosFrom(c);
+        if ((!ytList && !videos.length) || !cleanId(c.id)) continue;
         list.push({
             id: "canal:" + cleanId(c.id),
             marca: String(c.marca || c.nombre || "Canal"),
@@ -436,6 +452,7 @@ function buildChannels() {
             fuente: String(c.fuente || ""),
             color: /^#[0-9a-f]{3,8}$/i.test(c.color || "") ? c.color : "var(--navy-2)",
             list: ytList,
+            videos,
         });
     }
     if (live && !live.transmitiendo) list.push(live);   // sin directo: al final
@@ -528,7 +545,10 @@ function renderTimeline() {
     if (!schedule || schedule.modo !== "franjas") { $("programacion").hidden = true; return; }
     $("programacion").hidden = false;
 
-    const colorDe = (g) => /docu/i.test(g) ? "var(--ch-doc)" : /pel|cine/i.test(g) ? "var(--ch-cine)" : "var(--ch-247)";
+    const colorDe = (g) => /docu/i.test(g) ? "var(--ch-doc)"
+        : /crist|fe\b/i.test(g) ? "var(--ch-fe)"
+        : /infan|niñ/i.test(g) ? "var(--ch-kids)"
+        : /pel|cine/i.test(g) ? "var(--ch-cine)" : "var(--ch-247)";
     const m = minutoActual(schedule.zona);
     const { franja: actual } = franjaActual();
     box.replaceChildren();
@@ -626,11 +646,7 @@ function loadPlatform(platform, animate = false) {
             }
         }
         else {
-            const p = new URLSearchParams({
-                list: ch.list, autoplay: "1", loop: "1", rel: "0",
-                modestbranding: "1", playsinline: "1", mute: CONFIG.youtube.mute ? "1" : "0",
-            });
-            setIframe(`https://www.youtube.com/embed/videoseries?${p}`);
+            setIframe(embedFor(ch));
             renderOnAirChannel(ch);
             $("now-title").textContent = ch.nombre;
             $("now-playing").hidden = false;
