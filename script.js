@@ -459,13 +459,15 @@ function buildChannels() {
     // Señales en vivo 24 horas de otros canales (sección "Noticias en vivo")
     for (const c of (programacion?.directos || [])) {
         const canal = cleanId(c?.canal);
-        if (!c || c.activo === false || !canal.startsWith("UC") || !cleanId(c.id)) continue;
+        const video = cleanId(c?.video);
+        if (!c || c.activo === false || !(canal.startsWith("UC") || video) || !cleanId(c.id)) continue;
         list.push({
             id: "directo:" + cleanId(c.id), kind: "directo",
             marca: String(c.nombre || "En vivo"), nombre: String(c.nombre || "En vivo"),
             descripcion: String(c.descripcion || ""),
+            categoria: String(c.categoria || ""),
             color: /^#[0-9a-f]{3,8}$/i.test(c.color || "") ? c.color : "var(--navy-2)",
-            canal,
+            canal, video,
         });
     }
     if (isAvailable("youtube")) list.push({ id: "youtube", marca: "YouTube", nombre: "Retrofuturo en YouTube", descripcion: "Nuestra señal en YouTube.", color: "#B3261E" });
@@ -506,7 +508,7 @@ function renderChannelCards() {
         const pn = document.createElement("span");
         pn.className = "plate-name";
         const small = document.createElement("small");
-        small.textContent = ch.kind === "directo" ? "En vivo 24 horas" : "Retrofuturo";
+        small.textContent = ch.kind === "directo" ? (ch.categoria || "En vivo 24 horas") : "Retrofuturo";
         pn.append(small, document.createTextNode(ch.marca));
         plate.append(pn);
 
@@ -650,8 +652,9 @@ function loadPlatform(platform, animate = false) {
         else if (platform === "twitch") { setIframe(buildTwitchUrl()); renderOnAirChannel(ch); }
         else if (platform === "youtube") { setIframe(buildYouTubeUrl()); renderOnAirChannel(ch); }
         else if (ch.kind === "directo") {
-            const p = new URLSearchParams({ channel: ch.canal, autoplay: "1", rel: "0", playsinline: "1", mute: CONFIG.youtube.mute ? "1" : "0" });
-            setIframe(`https://www.youtube.com/embed/live_stream?${p}`);
+            const p = new URLSearchParams({ autoplay: "1", rel: "0", playsinline: "1", mute: CONFIG.youtube.mute ? "1" : "0" });
+            if (ch.video) setIframe(`https://www.youtube.com/embed/${ch.video}?${p}`);
+            else { p.set("channel", ch.canal); setIframe(`https://www.youtube.com/embed/live_stream?${p}`); }
             renderOnAirChannel(ch);
             $("now-title").textContent = ch.nombre;
             $("now-playing").hidden = false;
